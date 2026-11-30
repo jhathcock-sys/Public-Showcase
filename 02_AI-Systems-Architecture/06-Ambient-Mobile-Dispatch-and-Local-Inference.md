@@ -1,6 +1,6 @@
 ---
 title: Ambient Mobile Dispatch, HALCYON Flight Deck & Local Inference
-description: HALCYON Flight Deck low-latency mobile/iPadOS voice PWA (~4x faster warm streaming, zero-token Tailscale Serve auth, in-house knowledge graph), zero-RAM Linux kernel inotify ingestion, and Apple Silicon M1 Max v1.2 3-model co-residency (15.13 GB / 32 GiB, 36.9 tok/s 93-95% compression, 21.4 tok/s Wave 0 scaffolding at 0 cloud tokens).
+description: HALCYON Flight Deck low-latency mobile/iPadOS voice PWA (~4x faster warm streaming, zero-token Tailscale Serve auth, opportunistic 60s quota cache refresh, in-house knowledge graph), zero-RAM Linux kernel inotify ingestion, Apple Silicon M1 Max v1.2 3-model co-residency (15.13 GB / 32 GiB, 36.2-36.9 tok/s, 0 cloud tokens), and zero-idle-overhead mobile Apple Silicon passive loopback routing.
 tags:
   - ai-architecture
   - local-inference
@@ -11,7 +11,7 @@ tags:
   - mobile-workflow
   - ollama
   - zero-token
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 # 06 · Ambient Mobile Dispatch, HALCYON Flight Deck & Local Inference
@@ -51,6 +51,7 @@ Spawning a fresh CLI process on every voice turn and waiting for the complete Ma
 - **`scribe_v1` Push-to-Talk with Safari/iPadOS Fallback:** Media capture negotiates `audio/webm` where supported and automatically falls back to **`audio/mp4`** on iOS/iPadOS Safari where WebM `MediaRecorder` encoding is absent, feeding directly into `scribe_v1` speech-to-text.
 - **Full-Width `76px` 64-Bar Audio-Reactive Visualizer:** Built on Web Audio `AnalyserNode` frequency bins across a full-width `76px` strip, providing immediate physical confirmation of microphone gain and playback cadence without cluttering the viewport with telemetry chrome.
 - **Zero-Token In-House Knowledge Graph (`62` Notes / `94` Nodes / `743` Edges):** Instead of bundling heavy third-party graph plugins or burning LLM tokens to browse interconnected documentation, Flight Deck computes and renders an interactive force-directed knowledge graph directly from local Markdown links and tag adjacency (**`62` notes**, **`94` nodes**, **`743` edges**) at **`0` cloud tokens**.
+- **Opportunistic `60s` `PostToolUse` Quota Cache Refresh:** Rather than running a resident background polling loop to keep mobile quota indicators current, a lightweight `PostToolUse` hook refreshes the Flight Deck quota cache opportunistically at most once every **`60s`** during active workstation tool turns—delivering live telemetry with zero idle wakeups.
 
 ### Zero-Token Tailscale Serve Identity Auth & Security-First PWA
 Exposing a live agent bridge with static bearer tokens stored in `localStorage` invites XSS token theft and CSRF cross-origin invocation. Flight Deck enforces network-layer identity and browser-enforced origin boundaries:
@@ -157,7 +158,7 @@ Our always-on **local Apple Silicon inference node (`32 GiB` unified RAM)** host
 | `squad-local` Tier / Command | Local M1 Max Model | Resident VRAM | Verified Workload & Throughput | Cloud Cost |
 | :--- | :--- | :---: | :--- | :---: |
 | **`embed`** *(pinned co-resident)* | **`nomic-embed-text`** (`768d`) | **`0.34 GB`** | Batch `32`-chunk `float32` semantic indexing & `--auto-hybrid` RRF query vectors (`1.5s` RPC timeout, `keep_alive: -1`) | **`0`** |
-| **`squad-local summarize`** / **`triage`** *(+ `squad-context --compress-local`)* | **`qwen3:8b`** *(Flash Attn · `q8_0` KV · `8K` ctx)* | **`5.12 GB`** | Log/diff compression (**`36.9 tok/s`**, **`93–95%` payload compression**), `5`-bullet digests, and strict JSON-schema inbox classification (`temperature: 0`, `think: false`) | **`0`** |
+| **`squad-local summarize`** / **`triage`** / **`squad-memory ask`** *(+ `squad-context --compress-local`)* | **`qwen3:8b`** *(Flash Attn · `q8_0` KV · `8K` ctx)* | **`5.12 GB`** | Log/diff compression (**`36.9 tok/s`**, **`93–95%` payload compression**), **`squad-memory ask` local RAG synthesis (`36.2 tok/s`)**, `5`-bullet digests, and strict JSON-schema inbox classification (`temperature: 0`, `think: false`) | **`0`** |
 | **`squad-local scaffold`** / **`code`** | **`qwen2.5-coder:14b`** *(Flash Attn · `q8_0` KV)* | **`9.67 GB`** | Wave 0 DAG swarm **Zod schema & Vitest test scaffolding** (**`21.4 tok/s`**), regex/SQL drafting, and local file sanity scans | **`0`** |
 | **3-Model Co-Resident Total** | **All 3 Pinned Simultaneously** | **`15.13 GB`** | **`0` evictions · `0 MB` swap** inside `32 GiB` unified memory headroom (`~16.9 GiB` free for macOS/containers) | **`0`** |
 
@@ -228,6 +229,22 @@ Verbose test logs, compiler traces, and multi-file diffs waste frontier input to
 ### Workload 3 · Wave 0 DAG Swarm Scaffolding (`squad-local scaffold` / `qwen2.5-coder:14b` @ `21.4 tok/s`)
 Before cloud coding specialists execute Wave 2 implementation slices inside `squad-harness`, **Wave 0** invokes **`squad-local scaffold`** against **`qwen2.5-coder:14b`** (`21.4 tok/s`, `0` cloud tokens) to emit deterministic boilerplate: initial **Zod schema skeletons**, **Vitest test-case scaffolding**, and symbol-inventory manifests. Downstream frontier specialists receive clean, pre-compiled scaffolding rather than burning paid output tokens typing repetitive test harnesses and import blocks.
 
+### Zero-Idle-Overhead Mobile Workstation Inference Routing (`127.0.0.1:11434` Passive Fallback)
+Running a resident local LLM daemon on a battery-powered mobile workstation (`macOS Apple Silicon M6`, `32 GB` Unified RAM, APFS fast-scratch) wastes idle battery and holds gigabytes of unified memory unnecessarily whenever the LAN/Tailscale Apple Silicon hub is reachable. Both `squad-local` and `squad-memory` enforce a strict **zero-idle-overhead routing hierarchy**:
+
+```mermaid
+flowchart LR
+    Req["Mobile Workstation Request\nsquad-local / squad-memory ask / --hybrid"] --> Hub{"LAN / Tailscale\nApple Silicon Hub\nReachable (<=1.5s)?"}
+    Hub -->|"Yes (Primary)"| Remote["Route to Always-On Hub\n3-Model Co-Residency · 0 Local RAM/Battery"]
+    Hub -->|"No (Offline / Flight)"| Probe{"User-Started\n127.0.0.1:11434\nAlready Listening?"}
+    Probe -->|"Yes (Passive Fallback)"| Local["Use Existing Local Ollama\nNever Spawns Daemon"]
+    Probe -->|"No"| FTS["Clean Fallback to Local NVMe FTS5\n(<1.5 ms Lexical + Tiered OR · 0 Stall)"]
+```
+
+- **LAN/Tailscale Hub Primary:** While at desk or connected over Tailscale, every embedding, `squad-memory ask` RAG query (`36.2 tok/s`), and compression job routes straight to the always-on Apple Silicon hub—keeping the mobile laptop completely free of background LLM VRAM overhead.
+- **Passive Loopback Fallback Only (`127.0.0.1:11434`):** When genuinely offline, clients probe loopback `127.0.0.1:11434` passively and use it **only if the user explicitly started local Ollama**. Tooling **never** spawns a hidden background daemon or leaves resident models pinned on laptop battery.
+- **Single-Watcher Dual-Laptop Discipline:** Between the Pop!_OS desk workstation and the mobile Apple Silicon workstation, only the always-on Linux desk node runs the kernel `inotify` inbox watcher—eliminating duplicate mobile note triage—while `squad-sync push|pull --with-git` keeps repositories and memory snapshots synchronized across both laptops with automatic native FTS5 index rebuilds on pull.
+
 ---
 
 ## 4. The Local-vs-Frontier Decision Boundary (Honest Engineering Lesson)
@@ -245,7 +262,7 @@ Pushing subtle race conditions or security-rule edge cases onto local `8B`/`14B`
 
 | Field Condition | Mobile / Workstation Behavior |
 | :--- | :--- |
-| **Workstation Away From Home Network** | `squad-memory query` detects unreachable local inference host in `<= 1.5s` and executes `<1.5 ms` local NVMe FTS5 lexical retrieval uninterrupted; unembedded rows stay safely queued. |
+| **Workstation Away From Home Network** | `squad-memory` and `squad-local` detect an unreachable hub in `<= 1.5s`, passively check whether the user explicitly started loopback Ollama (`127.0.0.1:11434`—never auto-spawned), and otherwise execute `<1.5 ms` local NVMe/APFS FTS5 lexical + tiered `OR` retrieval uninterrupted; unembedded rows stay safely queued until reconnect. |
 | **Phone Records Audio in Underground Garage** | Voice note syncs whenever signal returns; the one-shot dispatch watcher wakes via `inotify` in `<2s`. If cloud transcription is offline, raw `.m4a` archives safely with an `audio-untranscribed` task stub rather than looping or dropping audio. |
 | **Worker Overruns `300s` Scheduling Interval** | `LOCK_EX | LOCK_NB` causes the overlapping `launchd` spawn to exit gracefully immediately instead of compounding Ollama memory pressure. |
 
@@ -303,12 +320,12 @@ Distributed file synchronization, mobile voice streaming, and local multi-model 
 | **Stale Authenticated Payloads in PWA Cache** | Security-first `sw.js` caching `/assets/*` strictly | Authenticated API JSON and session HTML never persist in browser Cache Storage |
 | **iPadOS / Safari `MediaRecorder` Missing WebM** | Automatic `audio/mp4` fallback negotiated before `scribe_v1` STT upload | Push-to-Talk voice capture works identically across Android Chrome and iPadOS Safari |
 | **Folder Sync Drops Half-Written File** | Minimum file-settle check + skip `.tmp`/conflict copies + `atomic_write` (`os.fsync` + `os.replace`) | Corrupted intermediate writes never parse; clean dispatches swap instantaneously |
-| **Local Apple Silicon Inference Node Unreachable** | `urllib` HTTP `1.5s` connect/read timeout on RPC; worker logs clean skip | FTS5 queries stay uninterrupted (`<1.5 ms`); `section_embeddings` catches up on reconnect |
+| **Local Apple Silicon Inference Node Unreachable** | `urllib` HTTP `1.5s` connect/read timeout on RPC; passive probe of `127.0.0.1:11434` (never auto-spawned); worker logs clean skip | FTS5 queries stay uninterrupted (`<1.5 ms`); passive loopback serves offline inference if user-started; `section_embeddings` catches up on reconnect |
 | **Backup `memory.db` Held Open by Concurrent Writers** | Open secondary snapshots strictly with `?mode=ro&immutable=1` + non-blocking `LOCK_EX \| LOCK_NB` | Worker embeds `content_hash` gaps cleanly without `SQLITE_BUSY` or stacked runs |
 | **`64K` Modelfile KV-Cache Eviction Thrash** | `OLLAMA_MAX_LOADED_MODELS=3`, `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q8_0`, `OLLAMA_KEEP_ALIVE=30m`, `num_ctx=8192` | `nomic-embed-text` (`0.34 GB`) + `qwen3:8b` (`5.12 GB`) + `qwen2.5-coder:14b` (`9.67 GB`) = `15.13 GB` co-resident (`0` evictions, `0 MB` swap) |
 
-### Continuous Health Probes Over Local Daemons (`30/30` Doctor + Stale-Model Hygiene)
-Rather than assuming background Apple Silicon inference workers stay silently alive across macOS updates or restarts, `squad-doctor` verifies local Ollama availability across the tuned v1.2 co-resident lineup (`nomic-embed-text`, `qwen3:8b`, `qwen2.5-coder:14b`), executes **automated stale-model hygiene checks** ensuring retired model IDs never linger in active configs, verifies `squad-local` CLI readiness on the workstation, confirms active `launchd` PID supervision on the container watchdog and `300s` vector pre-embedder, and checks workstation SQLite `section_embeddings` coverage (`embedded == total`) inside its **`30/30`-invariant** cross-node diagnostic sweep—turning local inference into an observable, self-verifying tier of production architecture.
+### Continuous Health Probes Over Local Daemons (`30/30` Cross-Platform Doctor in `0.39s`)
+Rather than assuming background Apple Silicon inference workers stay silently alive across macOS updates or restarts, `squad-doctor` verifies local Ollama availability across the tuned v1.2 co-resident lineup (`nomic-embed-text`, `qwen3:8b`, `qwen2.5-coder:14b`), executes **automated stale-model hygiene checks** ensuring retired model IDs never linger in active configs, verifies `squad-local` CLI readiness across both Linux and macOS Apple Silicon workstations, confirms active `launchd` PID supervision on the container watchdog and `300s` vector pre-embedder, and checks workstation SQLite `section_embeddings` coverage (`1,161 / 1,161` = `100%`) inside its **`30/30 PASS` (`0.39s`)** cross-platform diagnostic sweep—turning local inference into an observable, self-verifying tier of production architecture.
 
 ### End-to-End Safeguards Summary
 - **~4× Faster Voice Loop:** Persistent warm NDJSON bridge (`2.32s`), `16 kHz` WAV TTS (`0.29s`), 3-way sentence streaming, and dual-channel `---` framing eliminate spoken Markdown noise and cold-spawn stalls.

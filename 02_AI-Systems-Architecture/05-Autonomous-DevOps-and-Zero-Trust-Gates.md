@@ -1,6 +1,6 @@
 ---
 title: Autonomous DevOps & Zero-Trust Gates
-description: Squadron Harness v1 + Micro-Chunk DAG Swarm Engine (code-enforced 4-Wave Mission Runner, Wave 0 local M1 Max offload, standalone Wave 3 Break-It Gate, 12-case adversarial evals), zero-bloat modern-web-guidance CLI fleet audits, Optane Git worktrees, <5ms pre-commit hooks, 24/24 zero-bypass Pro Rulesets, and 30/30 doctor.
+description: Squadron Harness v1 + Micro-Chunk DAG Swarm Engine, cross-platform dual-workstation Linux Optane + macOS Apple Silicon M6 parity, squad-sync hub handoff, 329 lifecycle hook tests, BSD/Darwin-safe hooks & fnm Node 22 PATH preservation, 0600 log-teed fleet output, 24/24 zero-bypass Pro Rulesets, 30/30 doctor (0.39s), and host-isolated DR proofs.
 tags:
   - ai-architecture
   - devops
@@ -10,14 +10,15 @@ tags:
   - disaster-recovery
   - playwright
   - dag-swarm
-updated: 2026-11-25
+  - cross-platform
+updated: 2026-11-30
 ---
 
 # 05 · Autonomous DevOps & Zero-Trust Gates
 
 Telling an AI coding agent in prose *"remember to run TypeScript, avoid pushing multi-megabyte media blobs, and verify mobile viewports"* provides zero mechanical safety. Under sprint pressure or concurrent multi-agent execution, unguarded branches invite dangling half-done trees, binary repository bloat, accidental force-pushes, or overwritten release tags unless **OS hooks, remote GitHub Rulesets, compilers, and headless browser suites enforce correctness automatically**.
 
-Hathcock Labs locks code quality, trunk immutability, secret/blob hygiene, rendered DOM geometry, and backup recoverability across **12 active repositories** behind **Squadron Harness v1 (`squad-harness`) + Micro-Chunk DAG Swarm execution**, **zero-bloat `modern-web-guidance` CLI fleet audits**, **local NVMe feature worktrees (`fleet wt`)**, `<5ms` pre-commit fireguards with **scoped Anti-Slop gates**, **consume-once verified tree stamps (`HEAD^{tree}`, `0700`, `60s` TTL)**, **`204` automated lifecycle hook tests**, **2-layer local + remote `24/24` zero-bypass GitHub Pro Rulesets**, linear-forward `fleet release` / `fleet rollback`, grouped Renovate controls, a **`30/30` cross-node diagnostic doctor**, and automated round-trip restore proofs.
+Hathcock Labs locks code quality, trunk immutability, secret/blob hygiene, rendered DOM geometry, and backup recoverability across **12 active repositories** and **dual Linux + macOS Apple Silicon workstations** behind **Squadron Harness v1 (`squad-harness`) + Micro-Chunk DAG Swarm execution**, **zero-bloat `modern-web-guidance` CLI fleet audits**, **host-agnostic fast-scratch feature worktrees (`fleet wt` over `$SQUAD_SCRATCH`)**, `<5ms` BSD/Darwin-safe pre-commit fireguards with **scoped Anti-Slop gates**, **consume-once verified tree stamps (`HEAD^{tree}`, `0700`, `60s` TTL)**, **`329/329` automated lifecycle hook tests**, **2-layer local + remote `24/24` zero-bypass GitHub Pro Rulesets**, linear-forward `fleet release` / `fleet rollback`, grouped Renovate controls, a **cross-platform `30/30` diagnostic doctor (`0.39s`)**, dual-laptop hub synchronization (`squad-sync`), and **host-isolated round-trip DR restore proofs (`STATUS=VERIFIED_OK`)**.
 
 ---
 
@@ -51,11 +52,11 @@ flowchart LR
     PreP --> GH["4. GitHub Pro 24/24 Zero-Bypass Rulesets\ntrunk-immutable + tags-immutable\n+ Playwright Visual/WCAG Gate -> fleet release"]
 ```
 
-### Stage 0 · Trunk-Based Development & Optane NVMe Worktrees (`fleet wt`)
-Primary checkouts remain strictly clean and pinned directly to trunk (`main`/`master`). Experimental edits, multi-agent waves, and isolated documentation sprints never sit dangling on trunk—instead spawning cleanly into **`0700` isolated Optane NVMe worktrees** managed by `fleet wt {new|list|land|prune}`:
+### Stage 0 · Trunk-Based Development & Fast-Scratch Worktrees (`fleet wt`)
+Primary checkouts remain strictly clean and pinned directly to trunk (`main`/`master`) under host-agnostic `$SQUAD_PROJECTS_ROOT`. Experimental edits, multi-agent waves, and isolated documentation sprints never sit dangling on trunk—instead spawning cleanly into **`0700` isolated fast-scratch worktrees** under `$SQUAD_SCRATCH` (Intel Optane NVMe on our Linux desk workstation; APFS fast-scratch on our macOS Apple Silicon M6 mobile workstation) managed by `fleet wt {new|list|land|prune}`:
 
-- **Race-Free Serialization & Hardlink Zero-Copy:** Worktree creation acquires a per-repository `fcntl.flock` mutex, seeds `node_modules` instantaneously via same-device POSIX hardlinks (`cp -al` or `pnpm --prefer-offline`) with isolated `.vite` and `.tmp` scratch directories, assigns deterministic non-colliding Vite ports (`5201..5250`), and automatically pins `PUBLISHER_PROVIDER=dry-run` on media automation tracks so dev sandboxes can never emit accidental live social posts.
-- **24-Hour Worktree Age Hygiene & Clean Landing:** `fleet wt list` flags stale feature worktrees past a `24h` TTL; `fleet wt land <repo> <branch> [--squash]` cleanly rebases onto latest trunk, runs full `squad-pre-push` checks, fast-forwards/squash-merges into trunk, pushes to `origin`, and removes both worktree and ephemeral branch atomically.
+- **Race-Free Serialization & Zero-Copy Dependency Seeding:** Worktree creation acquires a per-repository `fcntl.flock` mutex, seeds `node_modules` instantaneously via same-device links (`cp -al` on Linux, APFS copy-on-write / `pnpm --prefer-offline` on macOS) with isolated `.vite` and `.tmp` scratch directories, assigns deterministic non-colliding Vite ports (`5201..5250`), and automatically pins `PUBLISHER_PROVIDER=dry-run` on media automation tracks so dev sandboxes can never emit accidental live social posts.
+- **24-Hour Worktree Age Hygiene, Quiet `0600` Log-Teed Output & Clean Landing:** `fleet wt list` flags stale feature worktrees past a `24h` TTL; `fleet wt land <repo> <branch> [--squash]` cleanly rebases onto latest trunk, runs full `squad-pre-push` checks behind **`0600` log-teed compact CLI output** (emitting terse single-line progress on pass and dumping strictly the **last `40` lines** on failure so terminal and model context stay noise-free), fast-forwards/squash-merges into trunk, pushes to `origin`, and removes both worktree and ephemeral branch atomically.
 
 ### Stage 1 · Universal Pre-Commit Firewall (`<5 ms` Typical, `13/13` Unit Tests)
 Installed identically across all **12 repositories** (`11` engineering repos via symlinked hooks + `1` dedicated public showcase air-gap guard), `squad-pre-commit` evaluates strictly staged changes (`git diff --cached --name-only -z --diff-filter=ACMR`) using `NUL`-safe path handling in `<5 ms`:
@@ -79,8 +80,8 @@ BLOB_BYTES=$(git cat-file -s ":$FILE" 2>/dev/null || echo 0)
 3. **Built-In Public Air-Gap Guard:** Automatically enforces the **5-Category Public Air-Gap Firewall** inside public repositories (`0` credentials, `0` raw PII, `0` internal LAN subnets/mDNS suffixes/local workstation paths, `0` private store/project/channel identifiers, `0` internal vault/coaching artifacts).
 4. **Scoped Anti-Slop Gate, Sub-50ms Rust Linting (`oxlint --deny-warnings`) & `<100 ms` Symbol Maps:** Evaluates strictly staged added diff lines against Anti-Slop placeholder patterns (`// TODO`, stub handlers, unguarded dead fallbacks), runs `oxlint --deny-warnings` with zero warnings tolerated, and refreshes `<1.5 KB` `REPO_MAP.md` alongside **`<100 ms` workspace-sharded `<= 4 KB` symbol maps** inside the exact same commit.
 
-### Stage 2 · Zero-Wait Post-Commit Indexing (`0 ms` Foreground)
-Whenever `HEAD` updates structural repo maps, engineering playbooks, or adversarial dropzone reports, `squad-post-commit` compares `git diff-tree --no-commit-id --name-only -r HEAD` and triggers an Optane SQLite FTS5 sync silently via detached background execution (`0 ms` interactive stall, zero working-tree mutations).
+### Stage 2 · Zero-Wait Post-Commit Indexing & Rolling Fleet Git Digests (`0 ms` Foreground)
+Whenever `HEAD` updates structural repo maps, engineering playbooks, adversarial dropzone reports, or active repository commits, `squad-post-commit` compares `git diff-tree --no-commit-id --name-only -r HEAD` and triggers a local NVMe SQLite FTS5 sync—including **rolling 10-commit fleet Git digests** across all `11` engineering repos—silently via detached background execution (`0 ms` interactive stall, zero working-tree mutations). Inside `squad-memory sync`, all `GIT_*` repo-override environment variables (`GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE`) are explicitly stripped before running `git -C <repo> log` so worktree `post-commit` invocations can never cross-contaminate sibling repository digests.
 
 ### Stage 3 · Two-Layer Trunk & Tag Immutability, Consume-Once Verified Tree Stamps & `24/24` GitHub Pro Rulesets
 Protecting shared branches locally alone fails if an external CLI push bypasses hooks; enforcing remote rulesets alone wastes CI minutes when bad local pushes fail remotely. We combine **both**, while eliminating redundant double-test runs safely without spoofable environment variables:
@@ -101,7 +102,7 @@ done
 ```
 
 - **Consume-Once Verified Tree Stamps (`HEAD^{tree}`, `0700`, `60s` TTL):** Previously, passing `tsc && vitest` during worktree landing and immediately pushing to `origin` triggered a redundant second full suite run inside `squad-pre-push`—whereas trusting an env var (`SKIP_TESTS=1`) creates a trivial bypass loophole. Now, a verified verification harness writes a **`0700` mode stamp** bound to the exact Git tree hash (`git rev-parse HEAD^{tree}`) with a strict **`60s` TTL**. `squad-pre-push` verifies hash parity and freshness, then **consumes (unlinks) the stamp atomically on first use**—preventing duplicate test execution while guaranteeing any single-byte edit or stale tree forces a full re-run.
-- **Local Pre-Push Layer & Normalized Reporters (`204` Total Lifecycle Hook Tests):** Verifies trunk non-FF protection, immutable `refs/tags/v*` rules ahead of delete-only early returns, repository privacy checks (`isPrivate`), Python `/tmp` bytecode compilation, and workspace `tsc --noEmit && vitest run --reporter=dot` (keeping passing output terse).
+- **Cross-Platform Local Pre-Push Layer (`329/329` Lifecycle Hook Tests) & `fnm` Node 22 `PATH` Preservation:** Written strictly with BSD/Darwin + GNU/Linux POSIX compatibility, `squad-pre-push` preserves `fnm` Node 22 `PATH` shims inside non-interactive hook shells on macOS and Linux, verifies trunk non-FF protection, enforces immutable `refs/tags/v*` rules ahead of delete-only early returns, checks repository privacy (`isPrivate`), compiles tracked Python into `/tmp`, and runs workspace `tsc --noEmit && vitest run --reporter=dot`. Bare `npm install` / `npm ci` invocations are automatically normalized with `--no-audit --no-fund --loglevel=error`, and the entire **`329/329` lifecycle hook test suite** prints compact 1-line status output.
 - **Remote Layer (`24/24` Zero-Bypass GitHub Pro Rulesets across `12/12` Repositories):** Every repository pairs an active **`trunk-immutable`** branch ruleset with an active **`tags-immutable`** tag ruleset (`allow_auto_merge=true`, `delete_branch_on_merge=true`, zero bypass actors)—rendering history rewrites, trunk deletions, and floating release tag mutations mathematically impossible even if someone runs `--no-verify`.
 - **Linear-Forward `<5s` Releases & Rollbacks (`fleet release` / `fleet rollback`):** All `12/12` repositories tag clean releases cleanly as immutable annotated **`vX.Y.Z`** tags. Rollbacks never rewrite trunk history—instead applying `git revert` cleanly forward onto a fresh linear patch tag inside `<5 seconds`.
 
@@ -156,34 +157,50 @@ Findings deduplicate cleanly by normalized selector pattern (*"count problems, n
 
 ---
 
+---
+
+## Cross-Platform Dual-Workstation Parity & Hub Synchronization (`squad-sync`)
+
+Engineering sprints move cleanly between a 24/7 **Pop!_OS Linux desk workstation** (Intel Optane NVMe scratch, sole always-on inbox watcher) and a mobile **macOS Apple Silicon workstation (`M6`, `32 GB` Unified RAM, APFS fast-scratch)** without divergent scripts, broken GNU-only flags, or stale memory indexes:
+
+| Parity Dimension | Linux Desk Workstation (Pop!_OS + Optane) | Mobile Workstation (macOS Apple Silicon M6 · `32 GB` Unified) | Mechanical Guarantee |
+| :--- | :--- | :--- | :--- |
+| **Host-Agnostic Paths** | `$SQUAD_SCRATCH` (Optane NVMe) · `$SQUAD_PROJECTS_ROOT` | `$SQUAD_SCRATCH` (APFS fast-scratch) · `$SQUAD_PROJECTS_ROOT` | Zero hardcoded OS paths across CLI, hooks, worktrees & memory |
+| **Git & Lifecycle Hooks** | GNU userland + symlinked `33/33` hooks + `329/329` hook tests | BSD/Darwin-safe hooks + `pre-push` `fnm` Node 22 `PATH` preservation | Identical `<5 ms` pre-commit & pre-push gates across both OSes |
+| **Cross-Platform Doctor** | `squad-doctor` (`30/30 PASS` in `0.39s`) | `squad-doctor` (`30/30 PASS` in `0.39s`) | OS-aware probes validate NVMe/APFS, hooks, memory, hub & edge DNS |
+| **Dual-Laptop Handoff (`squad-sync`)** | `squad-sync push\|pull --with-git` via LAN Apple Silicon hub | `squad-sync push\|pull --with-git` + **automatic native FTS5 rebuild on pull** | Eliminates cross-host SQLite WAL/index drift while syncing git trunks |
+| **Disaster Recovery Isolation** | `squad-backup-memory.sh --host-isolated` (`STATUS=VERIFIED_OK`) | `squad-backup-memory.sh --host-isolated` (`STATUS=VERIFIED_OK`) | Per-host backup namespaces prevent dual workstations from clobbering each other's DR snapshots |
+
+---
+
 ## Parallel 30-Invariant Diagnostic Doctor & Verified Disaster Recovery
 
-### 1. 3-Node Gold-Standard Diagnostic Doctor (`squad-doctor`, `30/30 PASS`)
-System drifts—such as a Linux kernel update resetting an NVMe scheduler, workstation sleep or Wi-Fi power management throttling background workers, an OS reboot dropping a `launchd` watchdog, global rules creeping past byte ceilings, or stale deprecated model tags lingering in local configs—rarely announce themselves loudly until an outage hits. Executing `4` concurrent `ThreadPoolExecutor` probes (local Linux introspection, single-round-trip Python-over-SSH diagnostics on Nodes 2 & 3, and HTTP health verification), `squad-doctor` verifies **`30/30` concrete invariants** across all three hardware nodes:
+### 1. Cross-Platform Gold-Standard Diagnostic Doctor (`squad-doctor`, `30/30 PASS` in `0.39s`)
+System drifts—such as a Linux kernel update resetting an NVMe scheduler, macOS non-interactive `PATH` losing `fnm` Node 22 shims, workstation sleep or Wi-Fi power management throttling background workers, an OS reboot dropping a `launchd` watchdog, global rules creeping past byte ceilings, or stale deprecated model tags lingering in local configs—rarely announce themselves loudly until an outage hits. Executing `4` concurrent `ThreadPoolExecutor` probes (OS-aware Linux/macOS workstation introspection, single-round-trip Python-over-SSH diagnostics on the LAN Apple Silicon hub & ARM edge node, and HTTP health verification), `squad-doctor` verifies **`30/30` concrete invariants in `0.39s`**:
 
 | Node | # | Verified Invariant | Pass Contract |
 | :--- | :-: | :--- | :--- |
-| **Node 1 (Workstation)** | 1 | Optane Scratch Mount & Sysctl | `/proc/mounts` lists Optane tier; `vm.vfs_cache_pressure == 50` |
-| **Node 1 (Workstation)** | 2 | Direct Multi-Queue I/O | Active NVMe block device scheduler locked to `[none]` |
-| **Node 1 (Workstation)** | 3 | Sub-10ms Lexical Query Speed | Timed `squad-memory` SQLite WAL FTS5 query completes `< 10 ms` (`~1.29 ms` observed) |
-| **Node 1 (Workstation)** | 4 | Vector Index Parity | Embedded `content_hash` count matches active section rows (`100%` parity) |
-| **Node 1 (Workstation)** | 5 | Memory Pressure Guard (`earlyoom`) | `earlyoom` systemd active with `--avoid` compositor/orchestrator flags |
-| **Node 1 (Workstation)** | 6 | Scheduled Off-Box DR Timer | Backup `systemd.timer` both enabled and active |
-| **Node 1 (Workstation)** | 7 | Engineering Fleet Git Hooks | `33/33` `pre-commit`/`post-commit`/`pre-push` hooks `+x` across `11` code repos |
-| **Node 1 (Workstation)** | 8 | Public Showcase Firewall | Standalone showcase hooks (`3/3`) executable & origin verified |
-| **Node 1 (Workstation)** | 9–11 | Context, Visual & Local Inference CLIs | `squad-context`, `squad-visual-gate`, and `squad-local` installed & `+x` |
-| **Node 1 (Workstation)** | 12 | **24/7 No-Sleep & Wi-Fi Always-On Guard** | `sleep`/`suspend`/`hibernate` masked, lid ignore active, NetworkManager & `iwlwifi` `power_save=0` |
-| **Node 2 (Apple Silicon)** | 13–14 | Container Fleet & Watchdog | `0` unhealthy/restarting containers; `launchd` watchdog active |
-| **Node 2 (Apple Silicon)** | 15 | Background Vector Worker | `300s` `launchd` vector pre-embedder active & clean lock state |
-| **Node 2 (Apple Silicon)** | 16 | Local Inference & Co-Residency Readiness | Ollama API alive serving tuned `qwen3:8b` (`4.8 GB` / `37 tok/s`) + pinned `nomic-embed-text` (`0` evictions, `0 MB` swap) + `14B` tiers |
-| **Node 2 (Apple Silicon)** | 17–18 | DR Restore Proof & Repo Sync Dedup | `LATEST_RESTORE_VERIFIED.txt < 36h` (`VERIFIED_OK`); sync `2 MB` rotation intact |
-| **Node 3 (ARM Edge)** | 19–20 | Primary DNS Container & Lockstep Control | DNS container `running:healthy`; unified control API returns `200 OK` lockstep |
-| **Node 3 (ARM Edge)** | 21–23 | Edge Flash-Wear Protections | `Storage=volatile` `journald`, `noatime` root mount, DNS SQLite `DBinterval >= 300s` |
+| **Workstation (Linux / macOS)** | 1 | Fast-Scratch Tier & OS Tuning | Linux: Optane mount + `vm.vfs_cache_pressure == 50`; macOS: APFS `$SQUAD_SCRATCH` writable & isolated |
+| **Workstation (Linux / macOS)** | 2 | Storage I/O & Toolchain Parity | Linux: NVMe scheduler `[none]`; macOS: native ARM64 toolchain & `fnm` Node 22 `PATH` verified |
+| **Workstation (Linux / macOS)** | 3 | Sub-10ms Lexical Query Speed | Timed `squad-memory` SQLite WAL FTS5 query completes `< 10 ms` (`~1.18–1.29 ms` observed) |
+| **Workstation (Linux / macOS)** | 4 | Vector Index Parity | Embedded `content_hash` count matches active section rows (`1,161 / 1,161` = `100%` parity) |
+| **Workstation (Linux / macOS)** | 5 | Memory Pressure Guard | Linux: `earlyoom` active with `--avoid` compositor/orchestrator flags; macOS: `32 GB` unified headroom check |
+| **Workstation (Linux / macOS)** | 6 | Scheduled Off-Box DR Timer | Host-isolated backup scheduler (`systemd.timer` / `launchd`) enabled and active |
+| **Workstation (Linux / macOS)** | 7 | Engineering Fleet Git Hooks | `33/33` BSD/Darwin-safe `pre-commit`/`post-commit`/`pre-push` hooks `+x` across `11` code repos |
+| **Workstation (Linux / macOS)** | 8 | Public Showcase Firewall | Standalone showcase hooks (`3/3`) executable & origin verified |
+| **Workstation (Linux / macOS)** | 9–11 | Context, Visual & Local Inference CLIs | `squad-context`, `squad-visual-gate`, and `squad-local` installed & `+x` |
+| **Workstation (Linux / macOS)** | 12 | **Power & Always-On Guard** | Linux desk node: `sleep`/`suspend`/`hibernate` masked, lid ignore active, `iwlwifi` `power_save=0`; macOS: battery/idle-safe passive policy |
+| **Hub Node (Apple Silicon)** | 13–14 | Container Fleet & Watchdog | `0` unhealthy/restarting containers; `launchd` watchdog active |
+| **Hub Node (Apple Silicon)** | 15 | Background Vector Worker | `300s` `launchd` vector pre-embedder active & clean lock state |
+| **Hub Node (Apple Silicon)** | 16 | Local Inference & Co-Residency Readiness | Ollama API alive serving tuned `qwen3:8b` (`5.12 GB` / `36.2–36.9 tok/s`) + pinned `nomic-embed-text` (`0` evictions, `0 MB` swap) + `14B` tiers |
+| **Hub Node (Apple Silicon)** | 17–18 | Host-Isolated DR Restore Proof & Sync | Per-host `LATEST_RESTORE_VERIFIED.txt < 36h` (`STATUS=VERIFIED_OK`); sync `2 MB` rotation intact |
+| **Edge Node (ARM SBC)** | 19–20 | Primary DNS Container & Lockstep Control | DNS container `running:healthy`; unified control API returns `200 OK` lockstep |
+| **Edge Node (ARM SBC)** | 21–23 | Edge Flash-Wear Protections | `Storage=volatile` `journald`, `noatime` root mount, DNS SQLite `DBinterval >= 300s` |
 | **Governance & Hygiene** | 24–29 | Cognitive Governance Invariants | UTF-8 & rule byte-cap guard (`11.5 KB` active), cross-tool symlink parity, cold-archive secret hygiene, `<24h` worktree TTL, canonical-repo worktree hook resolution, `squadron.json` ↔ `agents/*.md` roster parity |
 | **Governance & Hygiene** | 30 | **Automated Stale-Model Hygiene** | Sweeps configs, rules, and agent specs to ensure zero deprecated or stale local/cloud model IDs linger |
 
-### 2. Online SQLite Snapshots & 4-Step Round-Trip DR Restore Proof
-Standard filesystem `cp` or `rsync` copies risk capturing a split-brain SQLite database whose `-wal` shared frames have not flushed cleanly. Daily off-box backups (`squad-backup-memory.sh`) invoke SQLite's online C-level `.backup()` API to yield an internally consistent snapshot *without blocking concurrent queries*:
+### 2. Online SQLite Snapshots & Host-Isolated 4-Step Round-Trip DR Restore Proof
+Standard filesystem `cp` or `rsync` copies risk capturing a split-brain SQLite database whose `-wal` shared frames have not flushed cleanly. Daily off-box backups (`squad-backup-memory.sh --host-isolated`) invoke SQLite's online C-level `.backup()` API to yield an internally consistent snapshot *without blocking concurrent queries*, isolating snapshots per workstation hostname so Linux desk and macOS Apple Silicon mobile backups never overwrite each other:
 
 ```python
 import sqlite3
@@ -280,7 +297,7 @@ fi
 This single `~80`-line hook removes configuration drift across all **12 repositories**: whether a specialist pushes a minor compliance helper fix inside `@arclight/domain`, adjusts an SM-2 easing clamp in SonoPrep, or verifies `-14 LUFS` audio mastering inside the programmatic video engine, identical typechecking and non-watch unit execution block broken remote pushes every single time.
 
 ### Centralized Symlink Governance Across 12 Repositories
-Copying hook scripts across eleven engineering repositories invites silent version drift the first time a secret or blob rule improves. All `11` code repositories link their `pre-commit`, `post-commit`, and `pre-push` entrypoints (`33/33`) to one authoritative scripts hub (`chmod +x`), while the standalone public documentation showcase mounts its dedicated air-gap leak firewall (`3/3`), backed remotely by **`24/24` zero-bypass GitHub Pro Rulesets**. A single `0.55s` run of `squad-doctor` flags any stale hook, missing ruleset, or OS sleep drift across all three nodes immediately.
+Copying hook scripts across eleven engineering repositories invites silent version drift the first time a secret or blob rule improves. All `11` code repositories link their BSD/Darwin-safe `pre-commit`, `post-commit`, and `pre-push` entrypoints (`33/33`) to one authoritative scripts hub (`chmod +x`), while the standalone public documentation showcase mounts its dedicated air-gap leak firewall (`3/3`), backed remotely by **`24/24` zero-bypass GitHub Pro Rulesets**. A single **`0.39s`** cross-platform run of `squad-doctor` flags any stale hook, missing ruleset, `fnm` `PATH` drift, or OS sleep regression across workstations, hub, and edge nodes immediately.
 
 ### Why Deterministic Mechanical Hooks Outperform Agent Prompt Rules
 Asking specialists gently inside system instructions *"never stage `.env` files, check TypeScript, and remember mobile layout overflow"* breaks whenever parallel sprints touch shared schemas or tight time pressure hits. Placing those checks inside **sub-50ms pre-commit filters, `&&`-chained pre-push build commands, headless Playwright DOM inspections, and round-trip SQLite DR proofs** converts aspirational hygiene into unbypassable engineering physics: broken builds simply cannot cross repository boundaries.

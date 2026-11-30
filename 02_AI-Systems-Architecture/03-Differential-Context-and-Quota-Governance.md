@@ -1,13 +1,14 @@
 ---
 title: Differential Context & Quota Governance
-description: Deterministic <=2,000-token differential context compilation, 18-upgrade static prompt tax cuts (11.5 KB global rules, -82.6% compact roster, <=3.5 KB blackboard, 4 -> 1 MCP prune), 204 lifecycle hook tests, 27-model Neon/Hydrogen + /swarm routing, calibrated 32.5M/325M dual-pool telemetry, and verified ~20x production token reduction.
+description: Deterministic <=2,000-token differential context compilation, 18-upgrade static prompt tax cuts (11.5 KB global rules, -82.6% compact roster, <=3.5 KB blackboard, 4 -> 1 MCP prune), 329 lifecycle hook tests, workflows/squad-fanout.py parallel fan-out, Zero-Flash & 30% quota governance, quiet CLI/fleet output, opportunistic 60s Flight Deck cache refresh, and verified ~20x production token reduction.
 tags:
   - ai-architecture
   - context-engineering
   - token-budgets
   - telemetry
   - model-routing
-updated: 2026-11-23
+  - fan-out
+updated: 2026-11-30
 ---
 
 # 03 · Differential Context & Quota Governance
@@ -151,35 +152,52 @@ Through an **18-upgrade Engineering ROI & Context Efficiency overhaul**, Hathcoc
 - **Progressive-Disclosure Skill Splits & `<= 3.5 KB` Active Blackboard Cap:** Split dense specialist runbooks into compact core `SKILL.md` entrypoints with on-demand reference sheets, and tightened the active rolling blackboard from `8` entries down to a strict **`<= 3.5 KB` (`6`-entry) cap** backed by lossless Optane FTS5/vector archives (`<1.5 ms` recall).
 - **Global MCP Prune (`4 → 1`):** Pruned globally injected MCP servers from **`4` down to `1`**, closing tool-hook bypass paths where generic filesystem/shell MCP tools sidestepped `PreToolUse` guards, and moved heavy browser automation MCP into an **on-demand disabled plugin** enabled strictly during browser verification passes.
 
-### Deterministic Runtime Guardrails (`hooks.json` · `204` Automated Lifecycle Hook Tests)
-Advisory prompt rules fail under sprint fatigue or parallel fan-out. Every critical runtime boundary executes deterministically via native lifecycle hooks (**`hooks.json`**), verified by **`204` automated lifecycle hook tests** at sub-30ms overhead:
+### Deterministic Runtime Guardrails (`hooks.json` · `329/329` Lifecycle Hook Tests) & Quiet CLI Output
+Advisory prompt rules fail under sprint fatigue or parallel fan-out. Every critical runtime boundary executes deterministically via native lifecycle hooks (**`hooks.json`**), verified by **`329/329` automated lifecycle hook tests** running in compact 1-line summary output at sub-30ms overhead:
 
 | Lifecycle Hook / Guardrail | Enforced Runtime Invariant | Failure Mode Eliminated |
 | :--- | :--- | :--- |
 | **`SessionStart` Hygiene** | Verifies global rule file byte ceiling (`11.5 KB`), active blackboard budget (`<= 3.5 KB`), and flags stale worktrees exceeding `<24h` TTL. | Silent boot truncation, prompt tax drift & forgotten worktrees. |
 | **`PreToolUse` Auto-Clamping Code Read Guard** | Intercepts unbounded source reads **`> 400` lines** and auto-clamps them to a **`350`-line window**, nudging specialists toward `<100 ms` workspace-sharded `<= 4 KB` symbol maps. | Single giant file reads blowing subagent context budgets. |
-| **`PreToolUse` Test Reporter Normalization** | Normalizes single-command test invocations (`vitest`, `playwright`) to terse **`--reporter=dot` / `--reporter=line`** output automatically. | Verbose passing test logs flooding model context with noise. |
+| **`PreToolUse` Quiet CLI & Package/Test Normalization** | Normalizes single-command test invocations (`vitest`, `playwright`) to terse **`--reporter=dot` / `--reporter=line`** and automatically appends **`--no-audit --no-fund --loglevel=error`** onto bare `npm install` / `npm ci` calls. | Verbose passing test logs and npm advisory banners flooding model context with noise. |
 | **`PreToolUse` (Isolation, Shell & Write Air-Gap)** | Blocks cross-project contamination, destructive shell commands & force-pushes, and runs write-time Tier-D 5-Category Air-Gap leak scans on public repos. | Cross-repo bleed, destructive trunk resets & public leaks pre-write. |
 | **`PreToolUse` + `PostToolUse` (12 GB OOM Lock)** | Acquires a kernel **`fcntl.flock`** mutex (`15m` auto-TTL, released on `PostToolUse`) serializing heavy builds (`vite build`, Chromium/Playwright, Metro). | Concurrent bundler/browser swap thrash on `12 GB` workstation RAM. |
-| **`PreToolUse` (`invoke_subagent`)** | Enforces the `<= 2,000`-token / `<= 80`-line anti-dump ceiling and mandatory safety-tier floors (`pro` / `inherit` Neon High) on safety-critical specialists. | Prompt bloat and accidental downgrade of security/clinical/statutory audits. |
-| **`Pre-Commit` & `Pre-Push` Anti-Slop + Tree Stamps** | Runs scoped Anti-Slop pre-commit gates and consume-once verified tree stamps (**`HEAD^{tree}`**, `0700`, `60s` TTL) preventing duplicate `pre-push` test runs without spoofable env vars. | Placeholder slop, double test execution & forged skip flags. |
+| **`PreToolUse` (`invoke_subagent`)** | Enforces `<= 2,000`-token / `<= 80`-line anti-dump ceilings, **Zero-Flash & `30%` quota governance** (unconditional `flash` → `inherit` rewrite + `flash_lite` hard-deny on coding/engineering/safety specialists), and mandatory safety-tier floors. | Prompt bloat, `1.00x` `flash` cost mirage & accidental downgrade of critical audits. |
+| **`PostToolUse` Opportunistic Flight Deck Quota Refresh** | Refreshes the Flight Deck quota telemetry cache at most once every **`60s`** opportunistically during active tool executions. | Stale mobile HUD quota gauges without spawning any background polling daemon. |
+| **`Pre-Commit`, `Pre-Push` & `0600` Log-Teed Fleet Output** | Runs scoped Anti-Slop pre-commit gates, consume-once verified tree stamps (**`HEAD^{tree}`**, `0700`, `60s` TTL), and **`0600` log-teed compact CLI output** for `fleet wt` worktree/land flows (printing concise status on success and dumping the last **`40` lines** on failure). | Placeholder slop, double test execution, forged skip flags & noisy multi-hundred-line terminal dumps. |
+
+### Parallel Fan-Out Workflow Runner (`workflows/squad-fanout.py`)
+Spawning `4–9` independent specialists individually through sequential parent turns forces the orchestrator to re-read its growing conversation prefix `N` times—burning `N×` cached input tokens and adding `N` extra wakeup cycles. Whenever a mission dispatches **`>= 3` independent specialists** (multi-repo sweeps, Tier A/B/C/D release audits, or parallel checks), the orchestrator routes execution through our reusable **`workflows/squad-fanout.py`** runner under `run_workflow`:
+
+- **Single Orchestrator Wakeup (`1` Turn Instead of `N`):** Dispatches all independent specialist payloads concurrently and collects their structured results into one consolidated handoff, waking the parent coordinator **once** after the entire wave settles.
+- **Trusted-Root Path Allowlisting:** Validates every manifest, context file, and workspace target strictly against canonical trusted roots before spawning child workers—blocking path-traversal or arbitrary-directory dispatch payloads.
+- **Fail-Closed Dispatch-Policy Enforcement:** Evaluates the exact same anti-dump token bounds, Zero-Flash rewrite rules, `flash_lite` coding/safety hard-denies, and mandatory frontier safety locks inside the workflow runner itself—failing closed before any worker starts if a dispatch specification violates policy.
 
 ---
 
-## 2. Dynamic Task-Tier Routing, 27-Model Catalog & Mandatory Safety Locks
+## 2. Dynamic Task-Tier Routing, Zero-Flash & `30%` Quota Governance
 
-Throwing deep frontier reasoning at `git status` or spacing adjustments wastes quota; routing database rules, statutory vetoes, or clinical fact-checking through lightweight models invites dangerous regressions. `recommend_model()` and explicit `/swarm` orchestration resolve routing deterministically across our **27-model dual-pool catalog**:
+Throwing deep frontier reasoning at `git status` or spacing adjustments wastes quota; routing database rules, statutory vetoes, or clinical fact-checking through lightweight models invites dangerous regressions. Even subtler: transcript audits revealed a **`1.00x` cost mirage** where invoking the abstract `flash` subagent enum actually resolved to `1.00x`-billed `Gemini 4 Hydrogen (tiered-high)`—paying full frontier quota without gaining `inherit` (`0.55x` Neon Medium) efficiency.
+
+`recommend_model()`, `PreToolUse` (`invoke_subagent`), `workflows/squad-fanout.py`, and explicit `/swarm` orchestration now enforce **Zero-Flash & `30%` Quota Governance** deterministically across our **27-model dual-pool catalog**:
+- **Unconditional `flash` → `inherit` Rewrite:** Every `flash` subagent request is mechanically rewritten to `inherit` (`0.55x` parent tier), permanently eliminating the `1.00x` cost mirage.
+- **Hard-Deny `flash_lite` on All Coding, Engineering & Safety Specialists:** `flash_lite` (`0.08x`) is hard-denied across every coding, engineering, and safety-critical specialist so cheap models can never corrupt production diffs or verification passes.
+- **Proactive `30%` Automatic Quota Downgrade Trigger:** Lowered the automatic quota-preservation trigger from `15%` remaining to **`30%` remaining**—shifting non-mandatory sweeps smoothly onto lower-cost tiers or local Apple Silicon inference well before hitting burst ceilings.
 
 ```mermaid
 flowchart TD
-    Req["Dispatch Inputs\nAgent · Task · Criteria · Files · Symbols"] --> Mand{"Safety-Critical\nDomain Match?"}
-    Mand -->|"Echo / Scout / Sentinel / Synapse / Scribe"| Neon["inherit (Gemini 4 Neon High)\nor /swarm: gemini-4-neon-xhigh"]
+    Req["Dispatch Inputs\nAgent · Task · Criteria · Files · Symbols"] --> ZeroFlash{"Zero-Flash Policy\nflash or flash_lite?"}
+    ZeroFlash -->|"flash requested"| Rewrite["Auto-Rewrite flash -> inherit (0.55x)\nEliminates 1.00x Cost Mirage"]
+    ZeroFlash -->|"flash_lite on coding/eng/safety"| Deny["FAIL CLOSED (Hard Deny)\nBlocked by PreToolUse & squad-fanout.py"]
+    ZeroFlash -->|"Clean Tier"| Mand{"Safety-Critical\nDomain Match?"}
+    Rewrite --> Mand
+    Mand -->|"Echo / Scout / Sentinel / Synapse / Scribe"| Neon["inherit (Coordinator Tier)\nor /swarm: gemini-4-neon-xhigh (1.00x)"]
     Mand -->|"Vault / Apex / Nexus / Cipher (Code & Rules)"| Lock["pro [MANDATORY] (Hydrogen tiered-xhigh)\n+ Neon xhigh / Pool 2 Release Audit"]
-    Mand -->|"No"| Arch{"Architectural Complexity Trigger?"}
+    Mand -->|"No"| Quota{"5h Quota <= 30%?\n(Auto-Downgrade Trigger)"}
+    Quota -->|"Yes"| Low["inherit (0.55x) / /swarm: G4-low (0.35x)\nor Local Apple Silicon Offload (0 Cloud Tok)"]
+    Quota -->|"No"| Arch{"Architectural Complexity Trigger?"}
     Arch -->|"Yes (Design System, Kernel, CSG, Packaging, RFC)"| Pro["pro (1.0x — Gemini 4 Hydrogen tiered-xhigh)\nHigh-Velocity Deep Coding"]
-    Arch -->|"No"| Lite{"Cipher CSV Regex or Row Scan?"}
-    Lite -->|"Yes"| FL["flash_lite (0.08x)\nLightweight Scan"]
-    Lite -->|"No"| F["flash (Hydrogen tiered-high / 0.20x 3.8-flash)\nFast Execution & Routine Ops"]
+    Arch -->|"No"| Inh["inherit (0.55x Default)\nRoutine Execution & Clean Sweeps"]
 ```
 
 ### Programmatic Routing Triggers Across All Specialists
@@ -187,7 +205,7 @@ flowchart TD
 | Specialist / Rule | Mandatory / Deep-Tier (`1.0x`) Triggers | Fast / Lightweight Bypass |
 | :--- | :--- | :--- |
 | **`Echo`** *(Mandatory)* | **`inherit` (Neon High) / `pro [MANDATORY]`** + `/swarm: gemini-4-neon-xhigh` (selective Pool 2 on Tier A1 clinical gates) unless pure JSON formatting | Syntax-only JSON prettification |
-| **`Cipher`** *(Mandatory)* | **`pro [MANDATORY]`** on `payroll`, `invoice`, `overtime`, `flsa`, `pa act`, `tax`, `qbo`, `gl`, `journal`, `sla`, `arbitrage` + `inherit`/`gemini-4-neon-xhigh` verification | Dirty CSV header regex & row scans (`flash_lite`, `0.08x`) |
+| **`Cipher`** *(Mandatory)* | **`pro [MANDATORY]`** on `payroll`, `invoice`, `overtime`, `flsa`, `pa act`, `tax`, `qbo`, `gl`, `journal`, `sla`, `arbitrage` + `inherit`/`gemini-4-neon-xhigh` verification | Routine non-financial formatting (`inherit`, `0.55x`; `flash_lite` hard-denied) |
 | **`Vault`** *(Mandatory)* | **`pro [MANDATORY]`** on `firestore.rules`, `security`, `permission`, `auth`, `iam`, `transaction`, `atomic`, `rollback`, `batch`, `composite cost` + `gemini-4-neon-xhigh` audit | Mock seed JSON or routine field stubs |
 | **`Apex`** *(Mandatory)* | **`pro [MANDATORY]`** on `auth`, `crypto`, `hmac`, `signature`, `webhook`, `idempoten`, `jwt`, `oauth`, `kms`, `wiretap` + `gemini-4-neon-xhigh` auth audit | Routine status/env endpoint boilerplate |
 | **`Nexus`** *(Mandatory)* | **`pro [MANDATORY]`** on `race`, `sync`, `clobber`, `merge`, `hydration`, `indexeddb`, `offline`, `conflict`, `multi-device`, `onsnapshot`, `outbox` | Basic listener shape audit |
@@ -202,7 +220,7 @@ Auditing live subscription rosters and actual child-subagent transcripts establi
 | :--- | :--- | :--- |
 | **Pool 1 · Gemini Family (`20` Models, Fixed 5h Bucket)** | **`Gemini 4 Neon`** (`low`, `medium`, `high`, `xhigh`), **`Orchestrator`** (`neon`, `argon`, default), **`Gemini 4 Hydrogen`**, **`Carbon`**, **`Argon`**, **`Gemini 3.8 Flash`** (`flash`, `flash-lite`) | Carries **`>95%`** of daily engineering load. `Halcyon` coordinates on `gemini-4-neon-high` and runs solo coding on `gemini-pro-orchestrator-neon`. |
 | **Pool 2 · Cross-Vendor (`7` Models, Multi-Day Reset)** | **`Claude 5.5`** (`opus` / `sonnet` × `low`, `medium`, `high`) + sunsetting **`GPT-OSS 120B`** (`gpt-oss-120b-medium`, sunsets `2026-11-30` — **excluded from routing**) | Tracked via isolated **`Cld:XX%/XdXXh`** anchor. Reserved strictly for cross-vendor Tier A1/A2/D release gates, flagship `Prism` UI overhauls, cross-model `@verifier` checks, stalled refactors, or Pool 1 exhaustion. |
-| **Subagent Tier Enum (`inherit \| pro \| flash \| flash_lite`)** | `pro` → **`Gemini 4 Hydrogen` (`tiered-xhigh`)** · `flash` → **`Gemini 4 Hydrogen` (`tiered-high`)** · `inherit` → **Coordinator's `Gemini 4 Neon High`** | Verified directly from child execution transcripts: coding subagents inherit Hydrogen's high-velocity code execution while `inherit` passes the coordinator's Neon High reasoning tier straight to clinical, statutory, security, and publication specialists. |
+| **Subagent Tier Enum (`inherit \| pro`)** | `pro` → **`Gemini 4 Hydrogen` (`tiered-xhigh`, `1.00x`)** · `inherit` → **Coordinator's active tier (`0.55x` default)** · `flash` → **Unconditionally rewritten to `inherit`** · `flash_lite` → **Hard-denied on coding/engineering/safety specialists** | Eliminates the `1.00x` `flash` cost mirage (`Hydrogen tiered-high`) while preserving `pro` for deep code/rules and `inherit` for balanced execution; explicit `/swarm` pins exact `0.35x` (`G4-low`) or `1.00x` (`neon-high`/`xhigh`) IDs. |
 | **Explicit `/swarm` Model Pinning** | **`gemini-4-neon-xhigh`** (Pool 1 deep verification) · **`claude-opus-5-5-high`** / **`claude-sonnet-5-5-high`** (selective Pool 2 cross-checks) | Used whenever exact model IDs are mandatory—pinning `gemini-4-neon-xhigh` for high-consequence security, statutory, clinical, and financial verification or engaging cross-vendor review on release gates. |
 | **Child-Transcript Classifier (`_classify_model_tier`)** | Normalizes concrete executed model IDs (`neon-*`, `hydrogen-*`, `argon-*`, `carbon-*`, `low`, `medium`, `3.8-flash`, `flash-lite`) directly from child transcripts | Eliminates alias distortion when `flash` or `inherit` resolves to different backend models across tiers, ensuring every token bills into its exact weight bucket. |
 
@@ -303,9 +321,9 @@ In production inside a side-by-side terminal workspace split, the HUD distills s
 
 | Gauge Threshold | Operational State Transition |
 | :--- | :--- |
-| **`5h > 25% remaining` and `~7d est < 70%`** | Standard Pool 1 routing (`>95%` volume): `Halcyon` on `gemini-4-neon-high`, solo coding on `gemini-pro-orchestrator-neon`, `inherit` → Neon High for verification specialists, `pro`/`flash` → Hydrogen coding tiers, and `0.35x` / `0.20x` / `0.08x` for routine sweeps. |
-| **`5h <= 25% remaining`** *(Fixed `Rst:` < 90m)* | Pause non-critical documentation sweeps; prioritize only open verification gates (`Vanguard`, `Sentinel`, `Chronos`) or spill overflow selectively onto Pool 2 Claude 5.5 (`Cld:XX%/XdXXh`, excluding sunsetting GPT-OSS 120B). |
-| **`~7d est >= 70%`** *(Elevated Heuristic)* | Disable optional deep formatting sweeps; offload triage, digests, code review, and sanity checks strictly to Node 2 via `squad-local` (`qwen3:8b`, `qwen2.5-coder:14b`, `deepseek-r1:14b`, `qwen3:14b`). |
+| **`5h > 30% remaining` and `~7d est < 70%`** | Standard Pool 1 routing (`>95%` volume): `Halcyon` on `gemini-4-neon-medium` (`0.55x`; `neon-high` for multi-repo arch), solo coding on `gemini-pro-orchestrator-neon`, `inherit` (`0.55x`) for Wave 2 (with `flash` unconditionally rewritten to `inherit` and `flash_lite` hard-denied on coding/engineering/safety), `pro` (`1.00x`) for mandatory code/rules, and `/swarm` `G4-low` (`0.35x`) for routine sweeps. |
+| **`5h <= 30% remaining`** *(Automatic Downgrade Trigger, lowered from `15%`)* | Automatically downgrades non-mandatory work onto `inherit` / `/swarm` `G4-low` (`0.35x`) or local Apple Silicon offload; pauses optional docs sweeps and reserves remaining Pool 1 or selective Pool 2 Claude 5.5 (`Cld:XX%/XdXXh`) capacity for open verification gates (`Vanguard`, `Sentinel`, `Chronos`). |
+| **`~7d est >= 70%`** *(Elevated Heuristic)* | Disable optional deep formatting sweeps; offload triage, digests, local RAG (`squad-memory ask`), compression, and boilerplate scaffolding strictly to the LAN Apple Silicon node via `squad-local` (`qwen3:8b`, `qwen2.5-coder:14b`). |
 | **Live Pool 1 Throttled or `~7d est >= 90%` Confirmed** | **Emergency Freeze on Exploratory Sweeps** *(false `[CRIT]` alarms suppressed while Pool 1 remains unthrottled on live `/usage` headers)*: Allow strictly mandatory verification gates (`Echo`, `Scout`, `Cipher`, `Vault`, `Apex`, `Nexus`, `Sentinel`) and final `Chronos` releases. |
 
 ---

@@ -1,18 +1,37 @@
 ---
 title: November 2026 Engineering Milestones
-description: Verified production releases, test counts, AI infrastructure upgrades, HALCYON Flight Deck voice PWA, Squadron Harness v1, 10-app Modern Web Guidance audit, and Apple Silicon v1.2 co-residency shipped across Hathcock Labs systems through November 2026.
+description: Verified production releases, test counts (329 lifecycle hook tests), Five-Tier lossless memory & local RAG overhaul (1,161/1,161 embedded, 11 fleet git digests), parallel fan-out & Zero-Flash 30% quota governance, dual-workstation Linux + Apple Silicon M6 parity (30/30 doctor in 0.39s), HALCYON Flight Deck, Squadron Harness v1, and 10-app MWG audit.
 tags:
   - build-log
   - milestones
   - releases
   - verification
   - benchmarks
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 # November 2026 Engineering Milestones
 
 An engineering log of verified capabilities, architectural shifts, and quality benchmarks shipped across Hathcock Labs repositories through November 2026.
+
+---
+
+## 2026-11-30 — Lossless Memory & Local RAG Overhaul, Parallel Fan-Out & Zero-Flash `30%` Governance, and Dual-Workstation Linux + Apple Silicon M6 Parity
+
+Shipped a three-pillar memory recall, token-governance, and cross-platform workstation parity release across our orchestration stack ([02 · Five-Tier Memory & Hybrid RRF](../02_AI-Systems-Architecture/02-Five-Tier-Memory-and-Hybrid-RRF.md), [03 · Differential Context & Quota Governance](../02_AI-Systems-Architecture/03-Differential-Context-and-Quota-Governance.md), [05 · Autonomous DevOps & Zero-Trust Gates](../02_AI-Systems-Architecture/05-Autonomous-DevOps-and-Zero-Trust-Gates.md), [06 · Flight Deck & Local Inference](../02_AI-Systems-Architecture/06-Ambient-Mobile-Dispatch-and-Local-Inference.md)):
+
+- **Five-Tier Memory & Lossless Recall Overhaul (`1,161 / 1,161` Embedded at `100%` · `11` Fleet Git Digests):**
+  - Rebuilt the markdown parser to be hierarchical and fenced-code-block-aware: strips UTF-8 BOMs, parses top-level inline & multi-line YAML frontmatter tags, eliminates empty heading-only stub chunks (**`63` stubs pruned**), propagates parent `##` titles into `###` children + document-title context into every section, and extracts filename dates cleanly.
+  - Upgraded FTS5 + Hybrid RRF (`k = 60`) with tiered lexical rescue: exact strict-`AND` lookups remain **`<1.5 ms`** (`1.18 ms` commit recall), while zero-hit natural-language queries automatically run a **stopword-filtered FTS5 `OR` fallback** (capped at `24` terms, hyphen-only tokens stripped) feeding real BM25 ranks into Hybrid RRF alongside `nomic-embed-text` vectors (**`[FTS:#1, Vec:#1]` in `63–142 ms`** instead of vector-only `[FTS:—]`).
+  - Shipped 1-shot lossless recall via **`--full`** (up to `800` words / `5,000` chars per section) and **`squad-memory ask`** local RAG synthesis on the LAN Apple Silicon node (**`qwen3:8b` @ `36.2 t/s`**, **`0` cloud tokens**) hardened with per-request random nonce XML delimiters (`<retrieved_memory_<hex>>`), `<source>` tag neutralization, a `14,000`-char context budget, a redirect-disabled strict private-network URL validator, and a `10 MB` response cap.
+  - Added **rolling 10-commit fleet Git digests** across all **`11` active engineering repos** inside a single **`BEGIN IMMEDIATE`** transaction in `squad-memory sync`—guarded by an empty-table orphan-prune check in `embed_sections`, explicit `GIT_*` repo-override env var stripping (so worktree `post-commit` hooks never cross-contaminate digests), and NUL record splitting with control/BIDI character stripping.
+- **Token-Overhead Governance, Parallel Fan-Out & Quiet CLI (`329/329` Lifecycle Hook Tests):**
+  - Shipped reusable **`workflows/squad-fanout.py`** (`run_workflow` parallel fan-out for `>=3` independent specialists so the orchestrator wakes once instead of `N` parent turns), hardened with trusted-root path allowlisting and fail-closed dispatch-policy enforcement.
+  - Enforced **Zero-Flash & `30%` Quota Governance**: lowered automatic quota downgrade trigger from `15%` to **`30%`**, unconditionally rewrote **`flash` → `inherit`** (eliminating the `1.00x` cost mirage), and hard-denied **`flash_lite`** on all coding, engineering, and safety specialists.
+  - Hardened CLI quietness and telemetry across **`329/329` lifecycle hook tests** (compact 1-line summary output): `0600` log-teed compact output for `fleet wt` worktree/land flows (dumps last `40` lines on failure), automatic `--no-audit --no-fund --loglevel=error` normalization on bare `npm install`/`ci`, and an opportunistic **`60s` `PostToolUse` Flight Deck quota cache refresh**.
+- **Cross-Platform Dual-Workstation Parity & Zero-Idle-Overhead Mobile Inference (`30/30 PASS` in `0.39s`):**
+  - Achieved full **macOS Apple Silicon (`M6`, `32 GB` Unified RAM, APFS fast-scratch)** parity alongside the Pop!_OS Optane desk workstation via host-agnostic `$SQUAD_SCRATCH` / `$SQUAD_PROJECTS_ROOT`, BSD/Darwin-safe hooks with `pre-push` `fnm` Node 22 `PATH` preservation, cross-platform `squad-doctor` (**`30/30 PASS` in `0.39s`**), dual-laptop hub synchronization (**`squad-sync push|pull --with-git`** with automatic native FTS5 rebuild on pull), and **host-isolated round-trip DR restore verification** (`STATUS=VERIFIED_OK`).
+  - Locked zero-idle-overhead mobile inference routing: the LAN/Tailscale Apple Silicon hub remains primary while **passive loopback fallback (`127.0.0.1:11434`)** activates strictly if the user explicitly started local Ollama offline (never auto-spawning a background daemon).
 
 ---
 
@@ -128,13 +147,13 @@ Completed full multi-loop verification for [SonoPrep Pro (iOS)](../01_Products/S
 | **Arclight Web Command & Client Portal** | Headless Playwright E2E + DOM/WCAG visual gate | **`34/34` browser E2E · `0` blocking / `0` advisory defects** | Checked at `1440px` desktop & `375px` mobile |
 | **Deterministic Video Engine (`v0.1.0`)** | Workspace `tsc` + Vitest + Anti-Slop + `ffprobe` | **`33/33` unit; `17/17` Grade `6.6–9.0` episodes** | `1080×1920` `60fps` `-14 LUFS`; `<35 KB` bio hubs |
 | **SonoPrep Pro (`iOS`)** | Vitest + Playwright Free/Pro + `oxlint` + `xcodebuild` | **`34/34` unit; `15/15` E2E; `0` lint warns** | All chunks `<500 KB`; native Release build |
-| **Cognitive Memory (`squad-memory`)** | Live Optane WAL query & `<100 ms` sharded symbol maps | **`0.63–1.29 ms` lexical; `<= 4 KB` symbol maps; `<= 3.5 KB` blackboard** | `<300` returned tokens; `>96%` startup drop |
-| **18-Upgrade Efficiency & Hooks** | Automated lifecycle hook suite + Wave 0 / Sprint 2.5 proof | **`204` hook tests; `11.5 KB` rules (`-45.6%`); `-82.6%` roster; `4 → 1` MCP** | **`~1.38M` est tok / `80.5m` / `0` quota walls (~20× cut)** |
-| **Local Apple Silicon Inference v1.2** | 3-model co-residency (`15.13 GB` / `32 GiB` unified RAM) | **`nomic-embed-text` (`0.34 GB`) + `qwen3:8b` (`5.12 GB` / `36.9 tok/s`, `93–95%` compression) + `qwen2.5-coder:14b` (`9.67 GB` / `21.4 tok/s`, Wave 0 scaffolding)** | **`0` evictions · `0 MB` swap · `0` cloud tokens** |
-| **HALCYON Flight Deck & Graph PWA** | Warm NDJSON bridge + 3-way WAV pipeline + Tailscale Serve | **`2.32s` warm first token (~4× cut from `8.5–11.5s`), `0.29s` `16 kHz` WAV TTS, `62` notes / `94` nodes / `743` edges** | Zero-token auth (`--no-proxy-headers`, W3C Fetch Metadata, `/assets/*` `sw.js`) |
+| **Cognitive Memory (`squad-memory`)** | Tiered FTS5 + Hybrid RRF + `11` fleet git digests + local RAG | **`1,161/1,161` (`100%`) embedded; `63` stubs pruned; `1.18 ms` commit recall; `63–142 ms` `[FTS:#1, Vec:#1]`** | `--full` (`800w`/`5,000c`) & `ask` (`qwen3:8b` @ `36.2 t/s`, `0` cloud tok) |
+| **Token Governance, Fan-Out & Hooks** | `329/329` lifecycle hook suite + `squad-fanout.py` + Wave 0 / Sprint 2.5 | **`329/329` hook tests (1-line output); Zero-Flash & `30%` trigger; `11.5 KB` rules; `4 → 1` MCP** | **`~1.38M` est tok / `80.5m` / `0` quota walls (~20× cut)**; `0600` log-teed CLI |
+| **Local Apple Silicon Inference v1.2** | 3-model co-residency (`15.13 GB` / `32 GiB`) + passive mobile routing | **`nomic-embed-text` (`0.34 GB`) + `qwen3:8b` (`5.12 GB` / `36.2–36.9 tok/s`, RAG & `93–95%` compression) + `qwen2.5-coder:14b` (`9.67 GB` / `21.4 tok/s`, Wave 0 scaffolding)** | **`0` evictions · `0 MB` swap · `0` cloud tokens**; passive `127.0.0.1:11434` fallback |
+| **HALCYON Flight Deck & Graph PWA** | Warm NDJSON bridge + 3-way WAV + `60s` opportunistic quota refresh | **`2.32s` warm first token (~4× cut from `8.5–11.5s`), `0.29s` `16 kHz` WAV TTS, `62` notes / `94` nodes / `743` edges** | Zero-token auth (`--no-proxy-headers`, W3C Fetch Metadata, `/assets/*` `sw.js`) |
 | **Squadron Harness v1 & MWG Audit** | Code-enforced 4-Wave DAG + 12-case evals + 10-app `modern-web-guidance` | **Standalone Wave 3 Break-It Gate (`0 CRIT/HIGH`); `26/47` false positives filtered (`55.3%`) across 10 apps** | Atomic local NVMe state; zero static prompt bloat |
-| **DevOps Hooks & Pro Rulesets (`12` Repos)** | Isolated hook tests + GitHub Pro zero-bypass API audit | **Scoped Anti-Slop + `HEAD^{tree}` `0700` `60s` stamps; `24/24` Rulesets** | `<5 ms` commit gate; auto-hydrated `fleet wt`; `<5s` `fleet rollback` |
-| **Fleet & Governance Readiness (`squad-doctor`)** | Concurrent 4-worker 3-node + governance + stale-model probe | **`30/30 PASS`** (infra + governance + automated stale-model hygiene) | Parallel 3-node + SSOT & model parity sweep |
+| **DevOps Hooks & Pro Rulesets (`12` Repos)** | Cross-platform BSD/Linux hooks + GitHub Pro zero-bypass API audit | **Scoped Anti-Slop + `HEAD^{tree}` `0700` `60s` stamps + `fnm` Node 22 `PATH`; `24/24` Rulesets** | `<5 ms` commit gate; auto-hydrated `fleet wt` (`0600` log-tee); `<5s` `fleet rollback` |
+| **Dual-Workstation Parity & Doctor (`squad-doctor`)** | Concurrent 4-worker cross-platform (Linux Optane + macOS Apple Silicon M6) probe | **`30/30 PASS` in `0.39s`** + `squad-sync --with-git` + host-isolated DR (`STATUS=VERIFIED_OK`) | Parallel cross-node + SSOT, `fnm` `PATH`, FTS5 rebuild & stale-model sweep |
 
 ---
 
@@ -156,6 +175,7 @@ Rather than shipping quick patches, core failure classes observed across enginee
 | **2026-11** | Default `64K` Ollama Modelfile KV-cache reservations evicting pinned models & causing swap thrash on Apple Silicon | Locked `OLLAMA_MAX_LOADED_MODELS=3`, Flash Attention, `q8_0` KV cache, `OLLAMA_KEEP_ALIVE=30m` & `8K` cap (**`15.13 GB` 3-model co-residency**: `nomic-embed-text` `0.34 GB` + `qwen3:8b` `5.12 GB` @ `36.9 tok/s` + `qwen2.5-coder:14b` `9.67 GB` @ `21.4 tok/s`, **`0` evictions & `0 MB` swap**) |
 | **2026-11** | React 19 StrictMode `<dialog>` queued async `close` races, stacked modal close cascades, `no-store` `bfcache` blocks & raw scanner false positives | `createPortal` + `programmaticCloseRef` + `!dialog.open && e.target === dialog` + `e.stopPropagation()` + `pointercancel` reset + `overscroll-behavior: contain`; `no-cache` + `/assets/**` `immutable`; on-demand `modern-web-guidance` + Keep/Drop filter (**`26/47` false positives dropped**) |
 | **2026-11** | Cold-spawn mobile voice latency (`8.5–11.5s`) and static browser bearer-token risk on private control panels | **HALCYON Flight Deck** warm NDJSON bridge (**`2.32s`**, ~4× faster) + `16 kHz` WAV (`0.29s`) + 3-way sentence queue + `--no-proxy-headers` constant-time `Tailscale-User-Login` + W3C Fetch Metadata + `/assets/*`-only `sw.js` |
+| **2026-11-30** | Natural-language queries missing strict-`AND` FTS5 (`[FTS:—]` vector-only), heading-only stub clutter, worktree `GIT_*` cross-contamination during digest sync, and `flash` `1.00x` cost mirage | Hierarchical fenced-code parser (**`63` stubs pruned**), stopword-filtered FTS5 `OR` fallback (`<=24` terms) feeding RRF (`[FTS:#1, Vec:#1]`, `63–142 ms`), nonce-delimited `squad-memory ask` (`qwen3:8b` @ `36.2 t/s`), atomic `BEGIN IMMEDIATE` + `GIT_*` stripping across `11` fleet digests (`1,161/1,161` embedded), **`workflows/squad-fanout.py`**, Zero-Flash (`flash` → `inherit` + `flash_lite` deny) & `30%` trigger, **`329/329`** hook tests, and cross-platform Linux + Apple Silicon M6 parity (**`30/30` doctor in `0.39s`**, `squad-sync`, host-isolated DR, passive `127.0.0.1:11434` fallback) |
 
 ---
 
