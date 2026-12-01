@@ -1,6 +1,6 @@
 ---
 title: Anti-Slop UI Engineering & WebKit Resilience
-description: Domain-adaptive visual archetypes, OKLCH + color-mix() tokens, React 19 native <dialog> portals & async-close race fixes, Safari 18.2-26.1 scrollbar & iOS 15.0 WKWebView hardening, bfcache-safe hosting headers, decluttered mobile Flight Deck ergonomics, and headless DOM/WCAG verification.
+description: Domain-adaptive visual archetypes, Art-Direction Creative Gate (art-direction-and-motion), 62-rule zero-token impeccable detect slop detector, Pre-Code/Wave-1-Contract/Smoke loop, OKLCH + color-mix() tokens, React 19 native <dialog> portals, Safari 18.2-26.1 & iOS 15.0 WKWebView hardening, and Playwright + real iOS Simulator (--ios-sim) verification.
 tags:
   - architecture
   - ui-ux
@@ -9,7 +9,7 @@ tags:
   - oklch
   - design-system
   - modern-web
-updated: 2026-11-25
+updated: 2026-12-01
 ---
 
 # Anti-Slop UI Engineering & WebKit Resilience
@@ -203,9 +203,15 @@ Interactive mobile control surfaces—epitomized by our [HALCYON Flight Deck voi
 
 ---
 
-## 5. Explicit Anti-Slop Ban List vs. Production Primitives
+## 5. Art-Direction Creative Gate, 62-Rule `impeccable detect` & Explicit Anti-Slop Ban List
 
-Before `Prism` signs off on any UI delivery, every component passes a structural anti-slop review contrasting generic LLM UI tropes against verified production primitives:
+Preventing generic AI layouts requires gating **before** the first JSX line is written and verifying deterministically at `0` LLM tokens before human or frontier review. Every new UI surface or redesign passes a three-stage loop:
+
+1. **Mandatory Art-Direction Creative Gate (`art-direction-and-motion`):** Before writing UI code, `Prism` anchors the visual direction against user-supplied references or a **3-concept generated moodboard** paired with a concrete behavioral contract—locking palette, typography voice, density, and tactile motion tokens up front rather than letting an implementation drift into default templates.
+2. **Pre-Code / Wave-1-Contract / Smoke Loop:** Coupled frontend/backend changes freeze their Wave 1 schema and component interface contracts prior to parallel Wave 2 implementation, and require at least **`1` real unmocked smoke run** in Wave 3 before release landing.
+3. **62-Rule Zero-Token `impeccable detect` Slop Detector:** Wired directly into Stage 0 of `workflows/wave3-gate.py`, the **`62`-rule zero-token `impeccable detect`** CLI scans stylesheets and components deterministically at `0` LLM tokens—flagging generic dark-slate neon templates, redundant wrapper bloat, ungrounded decorative badges, and layout anti-patterns before Stage 1 frontier review ever executes.
+
+Before `Prism` signs off on any UI delivery, every component clears both `impeccable detect` and the structural anti-slop ban list contrasting generic LLM UI tropes against verified production primitives:
 
 | Rejected AI-Slop Pattern | Why It Fails Real Operators | Required Production Primitive |
 | :--- | :--- | :--- |
@@ -218,13 +224,14 @@ Before `Prism` signs off on any UI delivery, every component passes a structural
 
 ---
 
-## 6. Automated DOM Geometry & WCAG Verification
+## 6. Automated DOM Geometry, WCAG & Real iOS Simulator Verification
 
-Visual discipline is enforced mechanically before shipping via [our headless Playwright gate](../02_AI-Systems-Architecture/05-Autonomous-DevOps-and-Zero-Trust-Gates.md) across `320px`, `375px`, `768px`, and `1440px` viewports:
+Visual discipline is enforced mechanically before shipping via [our headless Playwright & iOS Simulator visual gate](../02_AI-Systems-Architecture/05-Autonomous-DevOps-and-Zero-Trust-Gates.md) across `320px`, `375px`, `768px`, and `1440px` viewports:
 1. **Zero Horizontal Overflow:** `scrollWidth <= clientWidth` across every tested viewport.
 2. **Zero Clipped Controls:** Every interactive control bounding box fits inside its visible container with minimum `>= 24×24px` (`>= 44×44px` mobile touch) dimensions.
 3. **Zero Core Accessibility Failures:** Contrast `>= 4.5:1` for body text (`>= 3:1` large text/UI), explicit `<label>` associations, meaningful `alt` attributes (`alt=""` for decorative icons), single `<h1>`, and visible `:focus-visible` outlines.
 4. **Native Cross-Document & Route Transitions:** Multi-page transitions leverage **`@view-transition { navigation: auto; }`** gracefully inside supported engines without stalling slower Safari builds.
+5. **Headless Real iOS Simulator Capture (`squad-visual-gate --ios-sim`):** On our Apple Silicon mobile workstation, `--ios-sim` boots a real headless iOS Simulator to capture authentic **Mobile Safari and native Capacitor/Xcode app renders**—catching true WebKit safe-area inset, dynamic viewport, and font-metrics bugs that desktop Chromium emulation cannot reproduce.
 
 ### Concrete Daylight Enterprise Sheet & Typography CSS Tokens
 In practice, eliminating generic template bloat on dense enterprise tools relies on crisp editorial typographic contrasts paired with restrained surface borders rather than nested drop shadows:

@@ -1,6 +1,6 @@
 ---
 title: Differential Context & Quota Governance
-description: Deterministic <=2,000-token differential context compilation, 18-upgrade static prompt tax cuts (11.5 KB global rules, -82.6% compact roster, <=3.5 KB blackboard, 4 -> 1 MCP prune), 329 lifecycle hook tests, workflows/squad-fanout.py parallel fan-out, Zero-Flash & 30% quota governance, quiet CLI/fleet output, opportunistic 60s Flight Deck cache refresh, and verified ~20x production token reduction.
+description: Deterministic <=2,000-token differential context compilation, auto-refreshing local-excluded SYMBOL_MAP.md, smart CLI default-model wrapper (0.55x), RAM-tiered build semaphores, ARM64 Rust squad-hud Continuity strip & 60s live /usage JSON anchoring, Zero-Flash & 30% quota governance, and verified ~20x production token reduction.
 tags:
   - ai-architecture
   - context-engineering
@@ -8,7 +8,7 @@ tags:
   - telemetry
   - model-routing
   - fan-out
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 03 · Differential Context & Quota Governance
@@ -158,10 +158,10 @@ Advisory prompt rules fail under sprint fatigue or parallel fan-out. Every criti
 | Lifecycle Hook / Guardrail | Enforced Runtime Invariant | Failure Mode Eliminated |
 | :--- | :--- | :--- |
 | **`SessionStart` Hygiene** | Verifies global rule file byte ceiling (`11.5 KB`), active blackboard budget (`<= 3.5 KB`), and flags stale worktrees exceeding `<24h` TTL. | Silent boot truncation, prompt tax drift & forgotten worktrees. |
-| **`PreToolUse` Auto-Clamping Code Read Guard** | Intercepts unbounded source reads **`> 400` lines** and auto-clamps them to a **`350`-line window**, nudging specialists toward `<100 ms` workspace-sharded `<= 4 KB` symbol maps. | Single giant file reads blowing subagent context budgets. |
+| **`PreToolUse` Auto-Clamping Code Read Guard** | Intercepts unbounded source reads **`> 400` lines** and auto-clamps them to a **`350`-line window**, nudging specialists toward `<100 ms` workspace-sharded `<= 4 KB` auto-refreshing local-excluded `.agents/SYMBOL_MAP.md` maps across private repos. | Single giant file reads blowing subagent context budgets. |
 | **`PreToolUse` Quiet CLI & Package/Test Normalization** | Normalizes single-command test invocations (`vitest`, `playwright`) to terse **`--reporter=dot` / `--reporter=line`** and automatically appends **`--no-audit --no-fund --loglevel=error`** onto bare `npm install` / `npm ci` calls. | Verbose passing test logs and npm advisory banners flooding model context with noise. |
 | **`PreToolUse` (Isolation, Shell & Write Air-Gap)** | Blocks cross-project contamination, destructive shell commands & force-pushes, and runs write-time Tier-D 5-Category Air-Gap leak scans on public repos. | Cross-repo bleed, destructive trunk resets & public leaks pre-write. |
-| **`PreToolUse` + `PostToolUse` (12 GB OOM Lock)** | Acquires a kernel **`fcntl.flock`** mutex (`15m` auto-TTL, released on `PostToolUse`) serializing heavy builds (`vite build`, Chromium/Playwright, Metro). | Concurrent bundler/browser swap thrash on `12 GB` workstation RAM. |
+| **`PreToolUse` + `PostToolUse` (RAM-Tiered Heavy-Build Semaphore)** | Acquires a kernel **`fcntl.flock`** slot semaphore (`15m` auto-TTL, released on `PostToolUse`): **`<= 16 GB`** workstations serialize heavy builds (`vite build`, Playwright, Metro) at **`1` slot**, while **`>= 24 GB`** Apple Silicon workstations unlock **`3` concurrent builds / `2` browsers** with fail-closed macOS VM pressure clamping. | Concurrent bundler/browser swap thrash on `12 GB` RAM without artificially throttling `32 GB` Apple Silicon hardware. |
 | **`PreToolUse` (`invoke_subagent`)** | Enforces `<= 2,000`-token / `<= 80`-line anti-dump ceilings, **Zero-Flash & `30%` quota governance** (unconditional `flash` → `inherit` rewrite + `flash_lite` hard-deny on coding/engineering/safety specialists), and mandatory safety-tier floors. | Prompt bloat, `1.00x` `flash` cost mirage & accidental downgrade of critical audits. |
 | **`PostToolUse` Opportunistic Flight Deck Quota Refresh** | Refreshes the Flight Deck quota telemetry cache at most once every **`60s`** opportunistically during active tool executions. | Stale mobile HUD quota gauges without spawning any background polling daemon. |
 | **`Pre-Commit`, `Pre-Push` & `0600` Log-Teed Fleet Output** | Runs scoped Anti-Slop pre-commit gates, consume-once verified tree stamps (**`HEAD^{tree}`**, `0700`, `60s` TTL), and **`0600` log-teed compact CLI output** for `fleet wt` worktree/land flows (printing concise status on success and dumping the last **`40` lines** on failure). | Placeholder slop, double test execution, forged skip flags & noisy multi-hundred-line terminal dumps. |
@@ -181,6 +181,7 @@ Throwing deep frontier reasoning at `git status` or spacing adjustments wastes q
 
 `recommend_model()`, `PreToolUse` (`invoke_subagent`), `workflows/squad-fanout.py`, and explicit `/swarm` orchestration now enforce **Zero-Flash & `30%` Quota Governance** deterministically across our **27-model dual-pool catalog**:
 - **Unconditional `flash` → `inherit` Rewrite:** Every `flash` subagent request is mechanically rewritten to `inherit` (`0.55x` parent tier), permanently eliminating the `1.00x` cost mirage.
+- **Smart CLI Default-Model Wrapper (`0.55x` Default + Transparent Passthrough):** Interactive CLI launches route through a lightweight wrapper pinning **`gemini-4-neon-medium` (`0.55x`)** as the baseline coordinator tier while preserving explicit **`--model`** overrides and transparent subcommand passthrough—preventing accidental `1.00x` frontier burn on routine sessions without restricting manual escalation.
 - **Hard-Deny `flash_lite` on All Coding, Engineering & Safety Specialists:** `flash_lite` (`0.08x`) is hard-denied across every coding, engineering, and safety-critical specialist so cheap models can never corrupt production diffs or verification passes.
 - **Proactive `30%` Automatic Quota Downgrade Trigger:** Lowered the automatic quota-preservation trigger from `15%` remaining to **`30%` remaining**—shifting non-mandatory sweeps smoothly onto lower-cost tiers or local Apple Silicon inference well before hitting burst ceilings.
 
@@ -240,10 +241,10 @@ where $w_{\text{tier}} \in \{1.0_{\text{pro/high/xhigh}},\, 0.55_{\text{medium}}
 - **Separate `Gemini 4 Low` (`0.35x`) Tier:** Distinct from `0.55x` medium and `0.20x` `Gemini 3.8 Flash`, preventing Gemini 4 low-tier bursts from skewing empirical 5-hour burn curves.
 - **Fixed 5-Hour Pool 1 Bucket (`SQUAD_5H_QUOTA = 32,500,000`):** Calibrated empirically against live platform remaining-percentage headers (`27.36M / 0.84 = 32.57M`). A bucket initiates cleanly on the first post-expiry request and resets deterministically at `bucket_start + 5h` (`Rst: XhXXm` or `Ready`).
 - **7-Day Rolling Heuristic (`SQUAD_WEEKLY_QUOTA = 325,000,000`, `~7d est`):** Recalibrated from earlier `195M` estimates to reflect observed multi-day throughput across the 27-model catalog. Crucially, the HUD implements **false-alarm suppression**: whenever live server headers confirm Pool 1 is unthrottled, spurious `[CRIT]` red banners are suppressed so operators see real status (`~7d est`) instead of alert fatigue.
-- **Automatic `/usage` Ground-Truth Lock (`XX% LIVE` + `Cld:XX%/XdXXh`):** Invoking zero-worker model roster introspection at session start and sprint milestones writes exact server-side `quota_remaining` and `quota_resets` headers directly into transcripts—anchoring both Pool 1 (`84% LIVE`) and the Pool 2 multi-day countdown (`Cld:100%/4d18h`) across the entire `0%–100%` range.
+- **Zero-Token Live `/usage` JSON Quota Anchoring (`60s` TTL · `live_anchored: true`):** Invoking zero-worker model roster introspection writes exact server-side `quota_remaining` and `quota_resets` payloads into a structured local JSON anchor cached on a **`60s` TTL** (`live_anchored: true`)—locking both Pool 1 (`84% LIVE`) and the Pool 2 multi-day countdown (`Cld:100%/4d18h`) across the entire `0%–100%` range at `0` LLM tokens.
 
-### Terminal Systems Engineering Inside the HUD
-Rendering dense multi-column ANSI dashboards inside split terminal multiplexers (Zellij / COSMIC Terminal) hits subtle rendering traps that shatter naive Python `len()` alignment:
+### Native ARM64 Rust `squad-hud` Continuity Strip & Terminal Systems Engineering
+On our Apple Silicon mobile workstation, the Python telemetry view is paired with a **native ARM64 Rust `squad-hud`** binary running inside native Metal-GPU **Ghostty 1.4.0** splits (alongside Zellij / COSMIC Terminal on our secondary Linux workstation). The Rust HUD adds a single-line **Continuity Strip (`HUB`, `SLOTS`, `AI`)** surfacing live LAN hub reachability, RAM-tiered heavy-build semaphore slot utilization, and active local/cloud AI routing state alongside the `60s`-TTL `live_anchored: true` quota cache—avoiding the alignment traps that shatter naive Python `len()` layouts inside split terminal panes:
 
 ```python
 def _grapheme_width(s, idx):

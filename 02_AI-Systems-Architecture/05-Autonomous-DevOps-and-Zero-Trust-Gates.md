@@ -1,6 +1,6 @@
 ---
 title: Autonomous DevOps & Zero-Trust Gates
-description: Squadron Harness v1 + Micro-Chunk DAG Swarm Engine, cross-platform dual-workstation Linux Optane + macOS Apple Silicon M6 parity, squad-sync hub handoff, 329 lifecycle hook tests, BSD/Darwin-safe hooks & fnm Node 22 PATH preservation, 0600 log-teed fleet output, 24/24 zero-bypass Pro Rulesets, 30/30 doctor (0.39s), and host-isolated DR proofs.
+description: Squadron Harness v1 + deterministic-first workflows/wave3-gate.py, RAM-tiered Wave 3 concurrency (1 slot <=16 GB; 3 builds / 2 browsers >=24 GB Apple Silicon with VM-pressure clamping), APFS exclusions, SSH ControlMaster (32/32 squad-doctor in 0.35s, 34/34 fleet doctor), fleet ios + --ios-sim visual gate, Ghostty 1.4.0 native splits, and 24/24 zero-bypass Pro Rulesets.
 tags:
   - ai-architecture
   - devops
@@ -11,14 +11,14 @@ tags:
   - playwright
   - dag-swarm
   - cross-platform
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 05 · Autonomous DevOps & Zero-Trust Gates
 
 Telling an AI coding agent in prose *"remember to run TypeScript, avoid pushing multi-megabyte media blobs, and verify mobile viewports"* provides zero mechanical safety. Under sprint pressure or concurrent multi-agent execution, unguarded branches invite dangling half-done trees, binary repository bloat, accidental force-pushes, or overwritten release tags unless **OS hooks, remote GitHub Rulesets, compilers, and headless browser suites enforce correctness automatically**.
 
-Hathcock Labs locks code quality, trunk immutability, secret/blob hygiene, rendered DOM geometry, and backup recoverability across **12 active repositories** and **dual Linux + macOS Apple Silicon workstations** behind **Squadron Harness v1 (`squad-harness`) + Micro-Chunk DAG Swarm execution**, **zero-bloat `modern-web-guidance` CLI fleet audits**, **host-agnostic fast-scratch feature worktrees (`fleet wt` over `$SQUAD_SCRATCH`)**, `<5ms` BSD/Darwin-safe pre-commit fireguards with **scoped Anti-Slop gates**, **consume-once verified tree stamps (`HEAD^{tree}`, `0700`, `60s` TTL)**, **`329/329` automated lifecycle hook tests**, **2-layer local + remote `24/24` zero-bypass GitHub Pro Rulesets**, linear-forward `fleet release` / `fleet rollback`, grouped Renovate controls, a **cross-platform `30/30` diagnostic doctor (`0.39s`)**, dual-laptop hub synchronization (`squad-sync`), and **host-isolated round-trip DR restore proofs (`STATUS=VERIFIED_OK`)**.
+Hathcock Labs locks code quality, trunk immutability, secret/blob hygiene, rendered DOM/iOS Simulator geometry, and backup recoverability across **12 active repositories** and **dual Linux + macOS Apple Silicon workstations** behind **Squadron Harness v1 (`squad-harness`) + Micro-Chunk DAG Swarm execution**, **deterministic-first `workflows/wave3-gate.py`**, **RAM-tiered heavy-build semaphores**, **host-agnostic fast-scratch feature worktrees (`fleet wt` over `$SQUAD_SCRATCH`)**, **native Apple Silicon `fleet ios` + `squad-visual-gate --ios-sim`**, `<5ms` BSD/Darwin-safe pre-commit fireguards with **scoped Anti-Slop gates** and **auto-refreshing local-excluded `.agents/SYMBOL_MAP.md`**, **consume-once verified tree stamps (`HEAD^{tree}`, `0700`, `60s` TTL)**, **`329/329` automated lifecycle hook tests**, **2-layer local + remote `24/24` zero-bypass GitHub Pro Rulesets**, linear-forward `fleet release` / `fleet rollback`, grouped Renovate controls, **SSH `ControlMaster`-accelerated `32/32` `squad-doctor` (`0.35s`, `~2.2×` cut) & `34/34` `fleet doctor`**, dual-laptop hub synchronization (`squad-sync`), and **host-isolated round-trip DR restore proofs (`STATUS=VERIFIED_OK`)**.
 
 ---
 
@@ -28,15 +28,17 @@ Coordinating multi-specialist engineering sprints purely through free-form chat 
 
 ```mermaid
 flowchart LR
-    W0["Wave 0 · Zero-Token M1 Max\nsquad-local scaffold (21.4 tok/s)\nsquad-context --compress-local (93-95%)"] --> W1["Wave 1 · Sequential Contracts\nSchemas · Security Rules · KMS\nRead-Only Primary-Source Veto"]
-    W1 --> W2["Wave 2 · Micro-Chunk DAG Swarm\nDisjoint File Ownership · Parallel Slices\nStrict Tier & Boundary Enforcement"]
-    W2 --> W3["Wave 3 · Standalone Break-It Gate\nSentinel + Aegis (Loop -> 0 CRIT/HIGH)\n12-Case Adversarial Eval · Serialized QA"]
+    W0["Wave 0 · Zero-Token Local Hub\nsquad-local scaffold (21.4 tok/s)\nsquad-context --compress-local (93-95%)"] --> W1["Wave 1 · Frozen Contracts\nSchemas · Security Rules · KMS\nPre-Code Creative Gate · Veto"]
+    W1 --> W2["Wave 2 · Micro-Chunk DAG Swarm\nDisjoint File Ownership · RAM-Tiered Slots\n(1 <=16GB · 3 Builds / 2 Browsers >=24GB)"]
+    W2 --> W3["Wave 3 · workflows/wave3-gate.py\nStage 0 (0 Tok): py_compile · Tests · Lint · impeccable · Smoke\nStage 1: Parallel Sentinel + Aegis JSON Audit"]
 ```
 
 ### Mechanical Guarantees Enforced in Code
 1. **Wave 0 Local Apple Silicon Offload (`0` Cloud Tokens):** Before cloud frontier specialists launch, Wave 0 invokes `squad-local scaffold` (`qwen2.5-coder:14b` @ `21.4 tok/s`) for Zod/Vitest boilerplate and `squad-context --compress-local` (`qwen3:8b` @ `36.9 tok/s`, **`93–95%` compression**) to shrink raw logs/diffs cleanly.
-2. **Micro-Chunk DAG Disjoint Partitioning:** Wave 2 decomposes implementation into small, dependency-ordered DAG nodes with explicit disjoint file write scopes—preventing concurrent specialists from clobbering shared files while serializing heavy builds (`vite build`, Playwright, Metro) via kernel `fcntl.flock` to protect `12 GB` workstation RAM.
-3. **Standalone Wave 3 Break-It Gate & 12-Case Adversarial Eval Suite:** Wave 3 runs **`Sentinel` + `Aegis`** as an isolated, repeatable gate looping until **`0 CRITICAL / 0 HIGH`** findings clear, reinforced by a **12-case adversarial specialist eval suite** that catches routing bypasses, boundary violations, and air-gap slips before harness changes ship.
+2. **Pre-Code / Wave-1-Contract / Smoke Loop & RAM-Tiered Wave 2 Concurrency:** Coupled multi-agent work freezes Wave 1 interface contracts before Wave 2 fan-out (paired with the visual Creative Gate for UI changes). Wave 2 decomposes implementation into disjoint DAG write scopes backed by a **RAM-tiered heavy-build semaphore** (`fcntl.flock`): workstations with **`<= 16 GB`** RAM serialize heavy builds (`vite build`, Playwright, Metro) strictly at **`1` slot**, while **`>= 24 GB`** Apple Silicon workstations unlock **`3` concurrent builds / `2` browsers** with **fail-closed macOS VM pressure clamping** whenever memory pressure rises.
+3. **Two-Stage Deterministic-First `workflows/wave3-gate.py` & 12-Case Adversarial Eval Suite:** Rather than burning frontier tokens auditing broken syntax or failing unit tests, Wave 3 executes as a two-stage workflow:
+   - **Stage 0 (`0` LLM Tokens):** Runs `py_compile` / top-level-`await` validation, workspace unit tests, linters (`oxlint`), the **62-rule zero-token `impeccable detect`** slop detector, and **`1` real unmocked smoke run**—failing fast at zero token cost on any deterministic defect.
+   - **Stage 1 (Parallel Structured-JSON Audit):** Only after Stage 0 passes green does Stage 1 fan out **`Sentinel` + `Aegis`** concurrently into structured-JSON verdicts looping until **`0 CRITICAL / 0 HIGH`** findings clear, reinforced by a **12-case adversarial specialist eval suite**.
 4. **Atomic Local NVMe Mission State & Strict Tier Floors:** Every wave transition, node verdict, and retry watermark persists atomically (`tempfile + os.fsync() + os.replace()`) on local NVMe scratch—guaranteeing crash-resumable missions while blocking low-tier model downgrades on mandatory frontier domains (`Vault`, `Apex`, `Nexus`, `Sentinel`, `Echo`, `Scout`).
 5. **Zero-Bloat `modern-web-guidance` CLI Fleet Audit Integration:** Specialist web-platform skills run **`npx modern-web-guidance@latest search|retrieve|legacy-scan`** on demand rather than bloating static prompts, pairing raw scanner output with mandatory specialist Keep/Drop review (filtering out **`26/47` false positives** across our 10-app fleet, including iOS 15.0 deployment crash traps, `<35ms` HID barcode scanner regressions, and API-key password autofill hazards; see [04 · Adversarial Verification](04-Adversarial-Verification-and-Fact-Locked-AI.md)).
 
@@ -78,7 +80,7 @@ BLOB_BYTES=$(git cat-file -s ":$FILE" 2>/dev/null || echo 0)
 1. **Binary, Media & Database Quarantine:** Immediately halts `.mp4`, `.mov`, `.wav`, `.sqlite`/`.db` files and any blob **`> 2 MB`** before large binaries ever enter `.git` pack history.
 2. **Expanded Credential & Added-Line Secret Regex Sweep:** Filters strictly added (`^+`) diff lines—quarantining `.env.*` / keyfiles outside `.example`/`.template`/`.sample` docs, and blocking provider keys (`AIza*`, `gh*`, `sk-*`, `AKIA*`), inline secret literals, and `-----BEGIN ... PRIVATE KEY-----` blocks (`13/13` automated unit assertions).
 3. **Built-In Public Air-Gap Guard:** Automatically enforces the **5-Category Public Air-Gap Firewall** inside public repositories (`0` credentials, `0` raw PII, `0` internal LAN subnets/mDNS suffixes/local workstation paths, `0` private store/project/channel identifiers, `0` internal vault/coaching artifacts).
-4. **Scoped Anti-Slop Gate, Sub-50ms Rust Linting (`oxlint --deny-warnings`) & `<100 ms` Symbol Maps:** Evaluates strictly staged added diff lines against Anti-Slop placeholder patterns (`// TODO`, stub handlers, unguarded dead fallbacks), runs `oxlint --deny-warnings` with zero warnings tolerated, and refreshes `<1.5 KB` `REPO_MAP.md` alongside **`<100 ms` workspace-sharded `<= 4 KB` symbol maps** inside the exact same commit.
+4. **Scoped Anti-Slop Gate, Sub-50ms Rust Linting (`oxlint --deny-warnings`) & Auto-Refreshing Local-Excluded `.agents/SYMBOL_MAP.md`:** Evaluates strictly staged added diff lines against Anti-Slop placeholder patterns (`// TODO`, stub handlers, unguarded dead fallbacks), runs `oxlint --deny-warnings` with zero warnings tolerated, and auto-refreshes `<1.5 KB` `REPO_MAP.md` alongside **local-excluded (`.git/info/exclude`) `<100 ms` workspace-sharded `<= 4 KB` `.agents/SYMBOL_MAP.md`** maps across private repos without polluting git diffs.
 
 ### Stage 2 · Zero-Wait Post-Commit Indexing & Rolling Fleet Git Digests (`0 ms` Foreground)
 Whenever `HEAD` updates structural repo maps, engineering playbooks, adversarial dropzone reports, or active repository commits, `squad-post-commit` compares `git diff-tree --no-commit-id --name-only -r HEAD` and triggers a local NVMe SQLite FTS5 sync—including **rolling 10-commit fleet Git digests** across all `11` engineering repos—silently via detached background execution (`0 ms` interactive stall, zero working-tree mutations). Inside `squad-memory sync`, all `GIT_*` repo-override environment variables (`GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE`) are explicitly stripped before running `git -C <repo> log` so worktree `post-commit` invocations can never cross-contaminate sibling repository digests.
@@ -106,8 +108,8 @@ done
 - **Remote Layer (`24/24` Zero-Bypass GitHub Pro Rulesets across `12/12` Repositories):** Every repository pairs an active **`trunk-immutable`** branch ruleset with an active **`tags-immutable`** tag ruleset (`allow_auto_merge=true`, `delete_branch_on_merge=true`, zero bypass actors)—rendering history rewrites, trunk deletions, and floating release tag mutations mathematically impossible even if someone runs `--no-verify`.
 - **Linear-Forward `<5s` Releases & Rollbacks (`fleet release` / `fleet rollback`):** All `12/12` repositories tag clean releases cleanly as immutable annotated **`vX.Y.Z`** tags. Rollbacks never rewrite trunk history—instead applying `git revert` cleanly forward onto a fresh linear patch tag inside `<5 seconds`.
 
-### Stage 4 · Deterministic Visual & WCAG 2.2 Gate (`squad-visual-gate`)
-Clean compilation and unit tests cannot catch an iOS action button sliced in half, horizontal overflow on narrow `320px` phones, or low-contrast text. Our standalone Node + Playwright gate evaluates live URLs or local HTML bundles across desktop (`1440×900`) and mobile (`375×812` / `320×568`) viewports using deterministic readiness (`domcontentloaded` + `document.fonts.ready`—banning arbitrary `sleep` timers):
+### Stage 4 · Deterministic Visual, WCAG 2.2 & Real iOS Simulator Gate (`squad-visual-gate`)
+Clean compilation and unit tests cannot catch an iOS action button sliced in half, horizontal overflow on narrow `320px` phones, WKWebView safe-area collisions, or low-contrast text. Our standalone Node + Playwright gate evaluates live URLs or local HTML bundles across desktop (`1440×900`) and mobile (`375×812` / `320×568`) viewports using deterministic readiness (`domcontentloaded` + `document.fonts.ready`—banning arbitrary `sleep` timers), and extends on Apple Silicon via **`squad-visual-gate --ios-sim`** to drive headless **real iOS Simulator Mobile Safari & native app captures** for pixel-accurate WebKit verification:
 
 | Audit Code | Class | Exact Automated Inspection Rule |
 | :--- | :--- | :--- |
@@ -159,24 +161,27 @@ Findings deduplicate cleanly by normalized selector pattern (*"count problems, n
 
 ---
 
-## Cross-Platform Dual-Workstation Parity & Hub Synchronization (`squad-sync`)
+## Cross-Platform Dual-Workstation Parity, Native Apple Silicon iOS Pipeline & Ghostty Workflow
 
-Engineering sprints move cleanly between a 24/7 **Pop!_OS Linux desk workstation** (Intel Optane NVMe scratch, sole always-on inbox watcher) and a mobile **macOS Apple Silicon workstation (`M6`, `32 GB` Unified RAM, APFS fast-scratch)** without divergent scripts, broken GNU-only flags, or stale memory indexes:
+Engineering sprints move cleanly between a 24/7 **secondary Linux workstation** (Intel Optane NVMe scratch, sole always-on inbox watcher) and an **Apple Silicon mobile workstation (`32 GB` Unified RAM, APFS fast-scratch)** without divergent scripts, broken GNU-only flags, or stale memory indexes:
 
-| Parity Dimension | Linux Desk Workstation (Pop!_OS + Optane) | Mobile Workstation (macOS Apple Silicon M6 · `32 GB` Unified) | Mechanical Guarantee |
+| Parity Dimension | Secondary Linux Workstation (Pop!_OS + Optane) | Apple Silicon Mobile Workstation (`32 GB` Unified · APFS) | Mechanical Guarantee |
 | :--- | :--- | :--- | :--- |
-| **Host-Agnostic Paths** | `$SQUAD_SCRATCH` (Optane NVMe) · `$SQUAD_PROJECTS_ROOT` | `$SQUAD_SCRATCH` (APFS fast-scratch) · `$SQUAD_PROJECTS_ROOT` | Zero hardcoded OS paths across CLI, hooks, worktrees & memory |
+| **Host-Agnostic Paths & APFS Tuning** | `$SQUAD_SCRATCH` (Optane NVMe) · `$SQUAD_PROJECTS_ROOT` | `$SQUAD_SCRATCH` (APFS fast-scratch) + **Spotlight & Time Machine exclusions** on scratch & `node_modules` | Zero hardcoded OS paths; eliminates macOS `mds_stores` / backup indexing thrash on heavy builds |
+| **RAM-Tiered Wave 3 Concurrency** | `<= 16 GB` tier: **`1` serialized heavy-build slot** (`fcntl.flock`) | `>= 24 GB` tier: **`3` concurrent builds / `2` browsers** + **fail-closed macOS VM pressure clamping** | Protects `12 GB` RAM from OOM swap while unlocking full Apple Silicon parallelism safely |
+| **Native Terminal & HUD Workflow** | Zellij / COSMIC splits + Python telemetry HUD | Native Metal-GPU **Ghostty 1.4.0** splits (`pj <repo>` skips Zellij inside Ghostty) + ARM64 Rust **`squad-hud`** (`HUB`, `SLOTS`, `AI`) | Eliminates nested multiplexer latency and renders native 120Hz splits alongside live Continuity telemetry |
+| **Native iOS Pipeline & Simulator Gate** | Offloads native builds to LAN Apple Silicon hub | Local **`fleet ios {list\|build\|test\|sim}`** (scratch `DerivedData` + `xcbeautify` quiet log teeing) + **`squad-visual-gate --ios-sim`** | Deterministic native Xcode builds & real iOS Simulator Mobile Safari / native app captures with terse log output |
 | **Git & Lifecycle Hooks** | GNU userland + symlinked `33/33` hooks + `329/329` hook tests | BSD/Darwin-safe hooks + `pre-push` `fnm` Node 22 `PATH` preservation | Identical `<5 ms` pre-commit & pre-push gates across both OSes |
-| **Cross-Platform Doctor** | `squad-doctor` (`30/30 PASS` in `0.39s`) | `squad-doctor` (`30/30 PASS` in `0.39s`) | OS-aware probes validate NVMe/APFS, hooks, memory, hub & edge DNS |
-| **Dual-Laptop Handoff (`squad-sync`)** | `squad-sync push\|pull --with-git` via LAN Apple Silicon hub | `squad-sync push\|pull --with-git` + **automatic native FTS5 rebuild on pull** | Eliminates cross-host SQLite WAL/index drift while syncing git trunks |
+| **Cross-Platform Doctors (SSH `ControlMaster`)** | `squad-doctor` (`32/32 PASS` in `0.35s`) · `fleet doctor` (`34/34`) | `squad-doctor` (`32/32 PASS` in `0.35s`) · `fleet doctor` (`34/34`) | Persistent SSH `ControlMaster` multiplexing cuts cross-node probe latency **`~2.2×`** down to **`0.35s`** |
+| **Dual-Laptop Handoff (`squad-sync`)** | `squad-sync push\|pull --with-git` via local LAN inference server | `squad-sync push\|pull --with-git` + **automatic native FTS5 rebuild on pull** | Eliminates cross-host SQLite WAL/index drift while syncing git trunks |
 | **Disaster Recovery Isolation** | `squad-backup-memory.sh --host-isolated` (`STATUS=VERIFIED_OK`) | `squad-backup-memory.sh --host-isolated` (`STATUS=VERIFIED_OK`) | Per-host backup namespaces prevent dual workstations from clobbering each other's DR snapshots |
 
 ---
 
-## Parallel 30-Invariant Diagnostic Doctor & Verified Disaster Recovery
+## Parallel 32-Invariant Diagnostic Doctor (`0.35s`) & Verified Disaster Recovery
 
-### 1. Cross-Platform Gold-Standard Diagnostic Doctor (`squad-doctor`, `30/30 PASS` in `0.39s`)
-System drifts—such as a Linux kernel update resetting an NVMe scheduler, macOS non-interactive `PATH` losing `fnm` Node 22 shims, workstation sleep or Wi-Fi power management throttling background workers, an OS reboot dropping a `launchd` watchdog, global rules creeping past byte ceilings, or stale deprecated model tags lingering in local configs—rarely announce themselves loudly until an outage hits. Executing `4` concurrent `ThreadPoolExecutor` probes (OS-aware Linux/macOS workstation introspection, single-round-trip Python-over-SSH diagnostics on the LAN Apple Silicon hub & ARM edge node, and HTTP health verification), `squad-doctor` verifies **`30/30` concrete invariants in `0.39s`**:
+### 1. Cross-Platform Gold-Standard Diagnostic Doctor (`squad-doctor` `32/32 PASS` in `0.35s` · `fleet doctor` `34/34`)
+System drifts—such as a Linux kernel update resetting an NVMe scheduler, macOS non-interactive `PATH` losing `fnm` Node 22 shims, Spotlight re-indexing `$SQUAD_SCRATCH` or `node_modules`, workstation sleep or Wi-Fi power management throttling background workers, an OS reboot dropping a `launchd` watchdog, global rules creeping past byte ceilings, or stale deprecated model tags lingering in local configs—rarely announce themselves loudly until an outage hits. Executing `4` concurrent `ThreadPoolExecutor` probes over persistent **SSH `ControlMaster` multiplexed sockets** (cutting latency **`~2.2×`** down to **`0.35s`**), `squad-doctor` verifies **`32/32` concrete invariants** while `fleet doctor` validates **`34/34`** fleet-wide checks:
 
 | Node | # | Verified Invariant | Pass Contract |
 | :--- | :-: | :--- | :--- |
@@ -198,6 +203,7 @@ System drifts—such as a Linux kernel update resetting an NVMe scheduler, macOS
 | **Edge Node (ARM SBC)** | 21–23 | Edge Flash-Wear Protections | `Storage=volatile` `journald`, `noatime` root mount, DNS SQLite `DBinterval >= 300s` |
 | **Governance & Hygiene** | 24–29 | Cognitive Governance Invariants | UTF-8 & rule byte-cap guard (`11.5 KB` active), cross-tool symlink parity, cold-archive secret hygiene, `<24h` worktree TTL, canonical-repo worktree hook resolution, `squadron.json` ↔ `agents/*.md` roster parity |
 | **Governance & Hygiene** | 30 | **Automated Stale-Model Hygiene** | Sweeps configs, rules, and agent specs to ensure zero deprecated or stale local/cloud model IDs linger |
+| **Workstation & Network** | 31–32 | **APFS Scratch Exclusions & SSH Multiplexing** | Verifies APFS Spotlight/Time Machine exclusions on `$SQUAD_SCRATCH` & `node_modules` (macOS), RAM-tiered heavy-build semaphore readiness, and SSH `ControlMaster` socket health |
 
 ### 2. Online SQLite Snapshots & Host-Isolated 4-Step Round-Trip DR Restore Proof
 Standard filesystem `cp` or `rsync` copies risk capturing a split-brain SQLite database whose `-wal` shared frames have not flushed cleanly. Daily off-box backups (`squad-backup-memory.sh --host-isolated`) invoke SQLite's online C-level `.backup()` API to yield an internally consistent snapshot *without blocking concurrent queries*, isolating snapshots per workstation hostname so Linux desk and macOS Apple Silicon mobile backups never overwrite each other:
@@ -268,7 +274,7 @@ function contrastRatio(fgRgb, bgRgb) {
 Separating exact numeric assertions from screenshot-eyeballing catches subtle contrast slips (`4.1:1` slate-on-stone links) and `2px` mobile flex clipping automatically across every commit wave.
 
 > [!IMPORTANT]
-> Combining sub-`5ms` commit & scoped Anti-Slop hooks, consume-once verified tree stamps (`HEAD^{tree}`, `0700`, `60s` TTL), `24/24` zero-bypass remote Rulesets, Optane worktrees, DOM geometry gates, **`30/30`** diagnostic doctor invariants, and proof-of-restore DR scripts shifts verification from **human willpower** to **deterministic systems engineering**.
+> Combining sub-`5ms` commit & scoped Anti-Slop hooks, deterministic-first `workflows/wave3-gate.py`, consume-once verified tree stamps (`HEAD^{tree}`, `0700`, `60s` TTL), `24/24` zero-bypass remote Rulesets, fast-scratch worktrees, DOM & real iOS Simulator visual gates, **`32/32`** `squad-doctor` (`0.35s`) / **`34/34`** `fleet doctor` invariants, and proof-of-restore DR scripts shifts verification from **human willpower** to **deterministic systems engineering**.
 
 ---
 
@@ -297,7 +303,7 @@ fi
 This single `~80`-line hook removes configuration drift across all **12 repositories**: whether a specialist pushes a minor compliance helper fix inside `@arclight/domain`, adjusts an SM-2 easing clamp in SonoPrep, or verifies `-14 LUFS` audio mastering inside the programmatic video engine, identical typechecking and non-watch unit execution block broken remote pushes every single time.
 
 ### Centralized Symlink Governance Across 12 Repositories
-Copying hook scripts across eleven engineering repositories invites silent version drift the first time a secret or blob rule improves. All `11` code repositories link their BSD/Darwin-safe `pre-commit`, `post-commit`, and `pre-push` entrypoints (`33/33`) to one authoritative scripts hub (`chmod +x`), while the standalone public documentation showcase mounts its dedicated air-gap leak firewall (`3/3`), backed remotely by **`24/24` zero-bypass GitHub Pro Rulesets**. A single **`0.39s`** cross-platform run of `squad-doctor` flags any stale hook, missing ruleset, `fnm` `PATH` drift, or OS sleep regression across workstations, hub, and edge nodes immediately.
+Copying hook scripts across eleven engineering repositories invites silent version drift the first time a secret or blob rule improves. All `11` code repositories link their BSD/Darwin-safe `pre-commit`, `post-commit`, and `pre-push` entrypoints (`33/33`) to one authoritative scripts hub (`chmod +x`), while the standalone public documentation showcase mounts its dedicated air-gap leak firewall (`3/3`), backed remotely by **`24/24` zero-bypass GitHub Pro Rulesets**. A single **`0.35s`** SSH-multiplexed cross-platform run of `squad-doctor` (`32/32`) and `fleet doctor` (`34/34`) flags any stale hook, missing ruleset, `fnm` `PATH` drift, APFS exclusion gap, or OS sleep regression across workstations, hub, and edge nodes immediately.
 
 ### Why Deterministic Mechanical Hooks Outperform Agent Prompt Rules
 Asking specialists gently inside system instructions *"never stage `.env` files, check TypeScript, and remember mobile layout overflow"* breaks whenever parallel sprints touch shared schemas or tight time pressure hits. Placing those checks inside **sub-50ms pre-commit filters, `&&`-chained pre-push build commands, headless Playwright DOM inspections, and round-trip SQLite DR proofs** converts aspirational hygiene into unbypassable engineering physics: broken builds simply cannot cross repository boundaries.

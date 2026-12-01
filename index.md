@@ -1,13 +1,13 @@
 ---
 title: Engineering & Product Documentation — Hathcock Labs
-description: Vault homepage detailing Hathcock Labs' verification-first software philosophy, Squadron Harness v1, Five-Tier lossless memory & local RAG, dual-workstation Linux + Apple Silicon M6 parity, HALCYON Flight Deck voice PWA, heterogeneous compute architecture, and chapter map across products, AI systems, and engineering deep dives.
+description: Vault homepage detailing Hathcock Labs' verification-first software philosophy, Squadron Harness v1, deterministic-first wave3-gate.py, Five-Tier lossless memory & local RAG, RAM-tiered Apple Silicon + Linux parity (32/32 doctor in 0.35s), native iOS Simulator visual gates, HALCYON Flight Deck voice PWA, and chapter map across products, AI systems, and engineering deep dives.
 tags:
   - index
   - engineering
   - ai-systems
   - architecture
   - hathcock-labs
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Engineering & Product Documentation — Hathcock Labs
@@ -52,7 +52,7 @@ Every unverified legal claim or browser quirk passes an independent, context-iso
 | **Lossless FTS5 + Hybrid RRF & Local RAG** | Hierarchical fenced parser (`63` stubs pruned), tiered FTS5 `OR` + RRF (`63–142 ms`), `11` fleet git digests (`1,161/1,161`, `1.18 ms`), `--full` & `squad-memory ask` (`qwen3:8b` @ `36.2 t/s`) | [02 · Five-Tier Memory & Hybrid RRF](02_AI-Systems-Architecture/02-Five-Tier-Memory-and-Hybrid-RRF.md) |
 | **Parallel Fan-Out, Zero-Flash & Quota Governance** | `workflows/squad-fanout.py` (`>=3` specialists), Zero-Flash & `30%` trigger, `11.5 KB` rules (`-45.6%`), `4 → 1` MCP prune & `<=2,000`-token dispatches delivering **~20× token cut** | [03 · Differential Context & Quota](02_AI-Systems-Architecture/03-Differential-Context-and-Quota-Governance.md) |
 | **Two-Node Dropzone, Evals & MWG Audit** | Catches PA/DE/MD statutory & Safari `<dialog>` traps; filters `26/47` raw web-scanner false positives; `12`-case adversarial evals & standalone Wave 3 Break-It Gate (`0 CRIT/HIGH`) | [04 · Adversarial & Fact-Locked AI](02_AI-Systems-Architecture/04-Adversarial-Verification-and-Fact-Locked-AI.md) |
-| **Squadron Harness v1, Dual-Workstation Parity & `30/30` Doctor** | Code-enforced 4-Wave DAG runner, Linux Optane + macOS Apple Silicon M6 parity, BSD/Darwin-safe hooks & `fnm` Node 22 `PATH`, `squad-sync`, `24/24` Pro rulesets, **`30/30` doctor (`0.39s`)** & host-isolated DR | [05 · Autonomous DevOps & Gates](02_AI-Systems-Architecture/05-Autonomous-DevOps-and-Zero-Trust-Gates.md) |
+| **Squadron Harness v1, `wave3-gate.py` & `32/32` Doctor** | Two-stage `workflows/wave3-gate.py` (`0`-tok Stage 0 + `Sentinel`/`Aegis` JSON), RAM-tiered concurrency (`1` / `3` builds / `2` browsers), APFS exclusions, `fleet ios` + `--ios-sim`, Ghostty `1.4.0`, **`32/32` doctor (`0.35s`)** & `34/34` `fleet doctor` | [05 · Autonomous DevOps & Gates](02_AI-Systems-Architecture/05-Autonomous-DevOps-and-Zero-Trust-Gates.md) |
 | **HALCYON Flight Deck & Local Inference v1.2** | `2.32s` warm voice PWA (~4× cut, zero-token Tailscale Serve auth, `60s` quota refresh, `62`-note graph), `0 MB` `inotify` capture, `15.13 GB` 3-model M1 Max co-residency & passive `127.0.0.1:11434` mobile fallback | [06 · Flight Deck & Local LLM](02_AI-Systems-Architecture/06-Ambient-Mobile-Dispatch-and-Local-Inference.md) |
 
 ---
@@ -72,13 +72,13 @@ Every unverified legal claim or browser quirk passes an independent, context-iso
 | Node Role | Hardware Profile | Dedicated Workloads | Endurance & Protection Model |
 | :--- | :--- | :--- | :--- |
 | **Desk Workstation Node (Linux)** | 4C/8T Laptop · `12 GB` RAM + `11.4 GB` zram · **Optane NVMe Scratch** | Always-on `inotify` inbox watcher, auto-hydrated Optane `fleet wt` worktrees, `hooks.json` (`329/329` tests), `memory.db` WAL FTS5 (`1.18 ms` commit recall, `1,161/1,161` embedded), `ccache`/Rust/Node caches | `vm.vfs_cache_pressure=50`, `[none]` I/O scheduler, `earlyoom`, `fcntl.flock` heavy-build serialization (`15m` TTL), 24/7 no-sleep & Wi-Fi `power_save=0`, host-isolated DR |
-| **Mobile Workstation Node (macOS)** | **Apple Silicon M6 (`32 GB` Unified)** · **APFS Fast-Scratch (`$SQUAD_SCRATCH`)** | Native ARM64 / Xcode builds, BSD/Darwin-safe `fleet wt` & `fnm` Node 22 `pre-push`, `squad-sync push\|pull --with-git` (auto native FTS5 rebuild), `30/30` cross-platform doctor (`0.39s`) | Zero-idle-overhead inference routing (LAN/Tailscale hub primary; passive `127.0.0.1:11434` loopback fallback only if user-started offline), host-isolated DR (`STATUS=VERIFIED_OK`) |
+| **Mobile Workstation Node (macOS)** | **Apple Silicon (`32 GB` Unified)** · **APFS Fast-Scratch (`$SQUAD_SCRATCH`)** | Local **`fleet ios`** (scratch `DerivedData` + `xcbeautify`), **`squad-visual-gate --ios-sim`**, native Metal-GPU **Ghostty `1.4.0`** splits + ARM64 Rust **`squad-hud`** (`HUB`, `SLOTS`, `AI`), `3` concurrent builds / `2` browsers, `squad-sync --with-git`, **`32/32` doctor (`0.35s`)** | APFS Spotlight/Time Machine exclusions on scratch & `node_modules`, fail-closed macOS VM pressure clamping, SSH `ControlMaster`, zero-idle-overhead inference routing (passive `127.0.0.1:11434` fallback), host-isolated DR (`STATUS=VERIFIED_OK`) |
 | **Inference & Backup Hub** | Always-On Unified-Memory **Apple Silicon M1 Max (`32 GiB`)** | Tuned Ollama v1.2 (`OLLAMA_MAX_LOADED_MODELS=3`, Flash Attn, `q8_0` KV, `30m` keep-alive): **`nomic-embed-text` (`0.34 GB`) + `qwen3:8b` (`5.12 GB`, `36.2–36.9 tok/s`, RAG & `93–95%` compression) + `qwen2.5-coder:14b` (`9.67 GB`, `21.4 tok/s`, Wave 0 scaffold) = `15.13 GB`**, iOS test bed, `squad-sync` hub & host-isolated 4-step DR verification | **`0` evictions · `0 MB` swap**; `launchd` container & `300s` vector watchdogs; `0` cloud tokens burned locally |
 | **Edge Network Node** | `8 GB` **ARM SBC** | Primary network DNS filter + unified plain-English control telemetry HUD | Volatile RAM `journald`, `noatime,commit=60` mount, `300s` SQLite flush batching |
 
 ---
 
-## Complete Documentation Map (`19` Chapters)
+## Complete Documentation Map (`20` Chapters)
 
 ### 01 · Shipped Products & Hardware Systems (`5`)
 - [Arclight Security ERP & CAD](01_Products/Arclight-Security-ERP.md) — Replacing the 4-vendor contract security stack across MD/DE/PA (`v0.7.1`: Sprint 2 watchdogs/anti-spoof/QBR, Wave 0 modular state slices, Sprint 2.5 clean production onboarding & `orgMode` lock, `1,098/1,098` tests, `42` Gen-2 App-Check functions).
@@ -103,4 +103,5 @@ Every unverified legal claim or browser quirk passes an independent, context-iso
 - [Anti-Slop UI Engineering & WebKit Resilience](03_Architecture-Deep-Dives/Anti-Slop-UI-Engineering.md) — Domain archetypes, `OKLCH` + `color-mix()` tokens, native `<dialog>` coordinate guards, and Safari platform fixes.
 
 ### 04 · Engineering Build Log
+- [December 2026 Engineering Milestones](04_Build-Log/2026-12-Milestones.md) — Hardware-aware Wave 3 concurrency, native iOS & `--ios-sim` gate, deterministic-first `wave3-gate.py`, ARM64 `squad-hud`, Art-Direction Creative Gate & Ghostty `1.4.0`.
 - [November 2026 Engineering Milestones](04_Build-Log/2026-11-Milestones.md) — Verified production benchmarks, test counts, and platform releases.
