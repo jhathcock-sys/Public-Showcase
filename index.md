@@ -7,7 +7,7 @@ tags:
   - ai-systems
   - architecture
   - hathcock-labs
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Engineering & Product Documentation — Hathcock Labs
@@ -59,7 +59,7 @@ Every unverified legal claim or browser quirk passes an independent, context-iso
 
 ## Verified Quantitative Snapshot
 
-- **Arclight Security (`v0.7.1` Sprint 2 + Wave 0 + Sprint 2.5):** **`1,098/1,098` automated tests** (`670` unit, `394` Vitest E2E, `34` Playwright browser E2E across `1440px` desktop & `375px` mobile), **`42` Gen-2 Cloud Functions (`enforceAppCheck: true`)**, **`0` `oxlint` warnings/errors across `360` files**, **`474.9 KB` max JS chunk (`<500 KB`)**, Wave 0 state decomposition (`10,895 → 421` LOC web + `12` slices; `5,583 → 384` LOC mobile + `7` slices), clean production provisioning + `orgMode` immutability lock, and **`0 CRITICAL / 0 HIGH`** across **`3` independent adversarial break-it rounds**.
+- **Arclight Security (`v0.13.1` — Sprints 1–5B + Native iOS Verification):** **`1,437` passing automated tests** (`1,002` workspace unit, `395` Vitest E2E across `92` suites, `40` Playwright browser E2E with **`13/13` live production views verified**, `0` console/page errors, `0px` mobile overflow), **`84` Cloud Functions v2 (Node 22)**, **`80` Firestore composite indexes**, **`0` `oxlint` warnings across `473` files**, **`5/5` strict TypeScript packages**, **`402.15 kB` max JS chunk (`<500 KB`)**, `34`-entry Secret Manager catalog + fail-closed `DryRun*` adapters, mobile Face ID biometric gate (`5`-min TTL + auto-relock), and **Expo SDK 52 New Architecture + Hermes native iOS build verified** (`Xcode 27.2` / `iOS 27.2`, `106` native targets, `92` pods, clean Simulator boot).
 - **SonoPrep Pro (`iOS`):** `421` audited RVT/SPI questions, `132` SVGs, `18` interactive hotspots, `34/34` unit/App Store compliance tests, `15/15` E2E stages, `0` `oxlint` warnings, `<500 KB` bundles.
 - **Deterministic Video Engine (`v0.1.0`):** `4/4` packages typecheck clean; **`33/33` pipeline unit tests**; `17/17` seeded episodes clearing the 9-rule Grade `6.6–9.0` anti-slop voice gate; `1080×1920` `60fps` H.264 + `-14 LUFS` AAC stereo; `<35 KB` companion bio hubs.
 - **Squadron Harness v1, Flight Deck, 10-App MWG Audit & Apple Silicon v1.2:** Code-enforced 4-Wave DAG runner (`squad-harness`, 12-case adversarial evals, standalone Wave 3 Break-It Gate), **HALCYON Flight Deck** (`2.32s` warm first token, ~4× faster, `0.29s` `16 kHz` WAV, zero-token Tailscale Serve auth, `62`-note / `94`-node / `743`-edge graph), on-demand `npx modern-web-guidance@latest` 10-app fleet audit (**`26/47` false positives filtered**), and **M1 Max v1.2 3-model co-residency (`15.13 GB` / `32 GiB`:** `nomic-embed-text` `0.34 GB` + `qwen3:8b` `5.12 GB` @ `36.9 tok/s` `93–95%` compression + `qwen2.5-coder:14b` `9.67 GB` @ `21.4 tok/s` Wave 0 scaffolding, `0` evictions, `0 MB` swap, `0` cloud tokens).
@@ -81,7 +81,7 @@ Every unverified legal claim or browser quirk passes an independent, context-iso
 ## Complete Documentation Map (`20` Chapters)
 
 ### 01 · Shipped Products & Hardware Systems (`5`)
-- [Arclight Security ERP & CAD](01_Products/Arclight-Security-ERP.md) — Replacing the 4-vendor contract security stack across MD/DE/PA (`v0.7.1`: Sprint 2 watchdogs/anti-spoof/QBR, Wave 0 modular state slices, Sprint 2.5 clean production onboarding & `orgMode` lock, `1,098/1,098` tests, `42` Gen-2 App-Check functions).
+- [Arclight Security ERP & CAD](01_Products/Arclight-Security-ERP.md) — Replacing the 4-vendor contract security stack across MD/DE/PA (`v0.13.1`, Sprints 1–5B + Native iOS: FLSA/PA OT, Dark-Hours SLA, LiveKit PTT + Bluetooth RSM + Man-Down, armory/DVIR/wallet passes, fact-locked Gemini REST, zero-scraper licensing, FCRA/I-9/W-4/OSHA, `1,437` tests, `84` Cloud Functions v2).
 - [SonoPrep Pro (iOS)](01_Products/SonoPrep-iOS.md) — Commercial ARDMS RVT/SPI vascular board prep with a 100% On-Device Study Vault and live Doppler physics simulation.
 - [Deterministic Programmatic Video Production Engine](01_Products/Deterministic-Video-Production-Engine.md) — Multi-channel `1080×1920` `60fps` Remotion composition, `-14 LUFS` FFmpeg mastering, Grade `6.6–9.0` anti-slop voice gate, and idempotent publishing.
 - [High-Velocity Retail Floor & Asset PWAs](01_Products/Retail-Operations-PWAs.md) — Single-handed mobile custody and execution tooling built for `<35ms` barcode wedges and instant NFC cold starts.
@@ -103,5 +103,5 @@ Every unverified legal claim or browser quirk passes an independent, context-iso
 - [Anti-Slop UI Engineering & WebKit Resilience](03_Architecture-Deep-Dives/Anti-Slop-UI-Engineering.md) — Domain archetypes, `OKLCH` + `color-mix()` tokens, native `<dialog>` coordinate guards, and Safari platform fixes.
 
 ### 04 · Engineering Build Log
-- [December 2026 Engineering Milestones](04_Build-Log/2026-12-Milestones.md) — Hardware-aware Wave 3 concurrency, native iOS & `--ios-sim` gate, deterministic-first `wave3-gate.py`, ARM64 `squad-hud`, Art-Direction Creative Gate & Ghostty `1.4.0`.
+- [December 2026 Engineering Milestones](04_Build-Log/2026-12-Milestones.md) — Arclight Security `v0.13.1` (Sprints 1–5B + Native iOS verification), hardware-aware Wave 3 concurrency, native iOS & `--ios-sim` gate, deterministic-first `wave3-gate.py`, ARM64 `squad-hud`, Art-Direction Creative Gate & Ghostty `1.4.0`.
 - [November 2026 Engineering Milestones](04_Build-Log/2026-11-Milestones.md) — Verified production benchmarks, test counts, and platform releases.
