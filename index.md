@@ -7,18 +7,18 @@ tags:
   - ai-systems
   - architecture
   - hathcock-labs
-updated: 2026-12-02
+updated: 2026-12-24
 ---
 
 # Engineering & Product Documentation — Hathcock Labs
 
 Most software failures in regulated operations, clinical education, programmatic media rendering, and physical floor tooling do not happen because a UI framework lacked animations. They happen because someone left statutory licensing rules in a PDF binder instead of TypeScript evaluators, let cold-start mobile devices overwrite live database records, trusted an unconstrained LLM to verify its own clinical claims, or shipped a mobile web layout without testing how iOS Safari handles `<dialog>` and `AudioContext`.
 
-At **Hathcock Labs**, every codebase and AI engineering workflow follows one core standard: **human-directed, verification-first craftsmanship** orchestrated across **12 repositories** under **`Halcyon` (XO & Flight Director)**, **18 specialized roles**, and external adversarial auditor **`Muse`**.
+At **Hathcock Labs**, every codebase and AI engineering workflow follows one core standard: **human-directed, verification-first craftsmanship** orchestrated across **12 repositories** under **`Halcyon` (XO & Flight Director)**, **16 specialized roles**, and external adversarial auditor **`Muse`**.
 
 ```mermaid
 flowchart LR
-    Human["Human Architect\nScope · Risk Tolerances · Sign-Off"] --> AI["AI Cognitive Stack\nHalcyon XO + 18 Specialists · <=2,000-Token Contexts · Hybrid RRF"]
+    Human["Human Architect\nScope · Risk Tolerances · Sign-Off"] --> AI["AI Cognitive Stack\nHalcyon XO + 16 Specialists · <=2,000-Token Contexts · Hybrid RRF"]
     AI --> Verify["Verification Stack\nAdversarial Auditor · <5ms Hooks · 24/24 Pro Rulesets · Playwright WCAG"]
     Verify --> Products["Production Systems (12 Repos)\nSecurity ERP + PTT · iOS Board Prep · Video Engine · PWAs · CAD"]
 ```
@@ -48,7 +48,7 @@ Every unverified legal claim or browser quirk passes an independent, context-iso
 
 | Cognitive Layer / Mechanism | Production Guarantee Delivered Across Products | Primary Reference |
 | :--- | :--- | :--- |
-| **SSOT Native Agents & Lifecycle Hooks** | `squadron.json` → `18` `agents/*.md` (`-82.6%` roster, `commandExecutionPolicy: off`, `skills: []`) + **`329/329` hook tests** (`>400→350L` read clamp, quiet CLI, Zero-Flash, OOM `flock` & Air-Gap) | [01 · The 18-Specialist Squadron](02_AI-Systems-Architecture/01-The-18-Specialist-Squadron.md) |
+| **SSOT Native Agents & Lifecycle Hooks** | `squadron.json` → `16` `agents/*.md` (`-82.6%` roster, `commandExecutionPolicy: off`, `skills: []`) + **`329/329` hook tests** (`>400→350L` read clamp, quiet CLI, Zero-Flash, OOM `flock` & Air-Gap) | [01 · The 16-Specialist Squadron](02_AI-Systems-Architecture/01-The-16-Specialist-Squadron.md) |
 | **Lossless FTS5 + Hybrid RRF & Local RAG** | Hierarchical fenced parser (`63` stubs pruned), tiered FTS5 `OR` + RRF (`63–142 ms`), `11` fleet git digests (`1,161/1,161`, `1.18 ms`), `--full` & `squad-memory ask` (`qwen3:8b` @ `36.2 t/s`) | [02 · Five-Tier Memory & Hybrid RRF](02_AI-Systems-Architecture/02-Five-Tier-Memory-and-Hybrid-RRF.md) |
 | **Parallel Fan-Out, Zero-Flash & Quota Governance** | `workflows/squad-fanout.py` (`>=3` specialists), Zero-Flash & `30%` trigger, `11.5 KB` rules (`-45.6%`), `4 → 1` MCP prune & `<=2,000`-token dispatches delivering **~20× token cut** | [03 · Differential Context & Quota](02_AI-Systems-Architecture/03-Differential-Context-and-Quota-Governance.md) |
 | **Two-Node Dropzone, Evals & MWG Audit** | Catches PA/DE/MD statutory & Safari `<dialog>` traps; filters `26/47` raw web-scanner false positives; `12`-case adversarial evals & standalone Wave 3 Break-It Gate (`0 CRIT/HIGH`) | [04 · Adversarial & Fact-Locked AI](02_AI-Systems-Architecture/04-Adversarial-Verification-and-Fact-Locked-AI.md) |
@@ -88,8 +88,8 @@ Every unverified legal claim or browser quirk passes an independent, context-iso
 - [Parametric Additive CAD & Hardware Fixtures](01_Products/Additive-CAD-and-Hardware-Fixtures.md) — OpenSCAD CSG mounts, cantilever snap-fits, and pause-at-layer embedded RFID/NFC enclosures.
 
 ### 02 · AI Systems Architecture (7-Chapter Flagship Series)
-- [00 · Cognitive Architecture Overview](02_AI-Systems-Architecture/00-Cognitive-Architecture-Overview.md) — Why single-context coding collapses and how `Halcyon` (XO) orchestrates 18 specialists across 3 compute nodes.
-- [01 · The 18-Specialist Squadron](02_AI-Systems-Architecture/01-The-18-Specialist-Squadron.md) — Single-source `squadron.json` (`-82.6%` compact roster → `18` native `agents/*.md`), `4-Wave` OOM-safe doctrine with Wave 3 Adversarial Break-It Passes (`Sentinel` + `Aegis` → `0 CRIT/HIGH`), and `Tier A1/A2/B/C/D` audits.
+- [00 · Cognitive Architecture Overview](02_AI-Systems-Architecture/00-Cognitive-Architecture-Overview.md) — Why single-context coding collapses and how `Halcyon` (XO) orchestrates 16 specialists across 3 compute nodes.
+- [01 · The 16-Specialist Squadron](02_AI-Systems-Architecture/01-The-16-Specialist-Squadron.md) — Single-source `squadron.json` (`-82.6%` compact roster → `16` native `agents/*.md`), `4-Wave` OOM-safe doctrine with Wave 3 Adversarial Break-It Passes (`Sentinel` + `Aegis` → `0 CRIT/HIGH`), and `Tier A1/A2/B/C/D` audits.
 - [02 · Five-Tier Memory & Hybrid RRF Retrieval](02_AI-Systems-Architecture/02-Five-Tier-Memory-and-Hybrid-RRF.md) — Hierarchical fenced parser (`63` stubs pruned), tiered FTS5 `AND`/`OR` + `k = 60` RRF (`63–142 ms`), `--full` lossless recall & `squad-memory ask` local RAG (`36.2 t/s`), and `11` fleet git digests (`1,161/1,161`, `1.18 ms`).
 - [03 · Differential Context & Quota Governance](02_AI-Systems-Architecture/03-Differential-Context-and-Quota-Governance.md) — `<= 2,000`-token compiler, `workflows/squad-fanout.py` parallel fan-out, Zero-Flash & `30%` quota governance, **`329` lifecycle hook tests**, quiet CLI, `60s` Flight Deck cache refresh, and the **~20× production token benchmark**.
 - [04 · Adversarial Verification & Fact-Locked AI](02_AI-Systems-Architecture/04-Adversarial-Verification-and-Fact-Locked-AI.md) — Two-node adversarial research (`Scout` ↔ `Muse`), zero-bloat `modern-web-guidance` Keep/Drop filtering (`26/47` FPs dropped), 12-case adversarial evals, and schema-locked, raw-transcript-preserving production AI.

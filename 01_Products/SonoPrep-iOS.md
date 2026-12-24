@@ -39,7 +39,7 @@ flowchart TB
 
 ## 1. Audited Clinical Catalog & ARDMS Blueprint Accuracy
 
-Every question, anatomical hotspot, and diagnostic velocity matrix undergoes offline `Echo` clinical verification (`pro [MANDATORY]` lock) against primary peer-reviewed standards prior to entering release builds:
+Every question, anatomical hotspot, and diagnostic velocity matrix undergoes offline `Scout` clinical RVT verification (`inherit` Neon High / `pro [MANDATORY]` lock) against primary peer-reviewed standards prior to entering release builds:
 
 ### Primary Clinical Authorities
 - **SRU Carotid Consensus** (*Radiology* 2003; 229:340–346)
@@ -166,4 +166,4 @@ build: {
 Inside interactive Doppler drills, spectral envelope generators modulate peak systolic velocity, end-diastolic persistence, spectral window broadening, and retrograde diastolic notches cleanly at `60 fps` on Canvas—paired directly with formant-filtered Web Audio noise bursts so medical students connect **both** visual aliasing wraps and audible systolic bruits without streaming large remote media files over hospital Wi-Fi dead zones.
 
 - **Real-Time Acoustic & Waveform Drills:** Switches instantaneously between normal high-resistance triphasic limb arteries, low-resistance internal carotid traces, blunted *tardus-parvus* distal stenoses, and classic "to-and-fro" pseudoaneurysm necks using zero network fetches.
-- **Strict Read-Only Clinical Verification:** Every stenosis cutoff and Doppler question passes independent `Echo` checks directly against published **SRU Carotid Consensus**, **IAC Vascular Standards**, **SVU Venous Guidelines**, and **Kremkau Physics** before entering release builds.
+- **Strict Read-Only Clinical Verification:** Every stenosis cutoff and Doppler question passes independent `Scout` (`commandExecutionPolicy: off`, read-only) checks directly against published **SRU Carotid Consensus**, **IAC Vascular Standards**, **SVU Venous Guidelines**, and **Kremkau Physics** before entering release builds.

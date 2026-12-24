@@ -1,13 +1,13 @@
 ---
 title: Cognitive Architecture Overview
-description: Why single-context AI chat coding fails on regulated software and how Hathcock Labs distributes engineering cognition across 3 compute nodes, 18 specialized roles, 5 memory tiers, and deterministic verification gates.
+description: Why single-context AI chat coding fails on regulated software and how Hathcock Labs distributes engineering cognition across 3 compute nodes, 16 specialized roles, 5 memory tiers, and deterministic verification gates.
 tags:
   - ai-architecture
   - multi-agent
   - cognitive-systems
   - infrastructure
   - verification
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 # 00 · Cognitive Architecture Overview
@@ -19,7 +19,7 @@ Software engineered for regulated security operations, clinical board examinatio
 3. **Homogenized "AI-Slop" Visual Clones:** Left unguided, frontier models converge on the exact same visual template regardless of industry: dark `#07090e` backgrounds, neon cyan borders, four identical-height KPI stat boxes bolted across the top of every screen, decorative placeholder badges, and custom `<div class="modal-overlay">` popups that shatter keyboard focus traps and iOS viewport scrolling.
 4. **Contextual Monoculture & Confirmation Bias:** Asking the same conversation context that generated an architectural claim or library choice to "audit itself" produces polite rationalization rather than genuine falsification. Without an isolated external verifier, stale library assumptions and vendor marketing fluff propagate straight into production code.
 
-At **Hathcock Labs**, we treat AI-assisted software engineering as a **governed distributed systems discipline**, not conversational prompting. At the orchestration apex sits **`Halcyon` (Executive Officer / XO & Flight Director)**—never a yes-man, allergic to empty praise, and engineered to push back directly on flawed trade-offs—coordinating **18 narrow domain specialists** alongside independent external auditor **`Muse`**. Work executes across a **3-node heterogeneous compute topology** backed by a **5-tier sub-millisecond memory engine**, strict **`<= 2,000`-token** differential dispatches, a **4-Wave Hardware-Aware OOM-Safe Execution Doctrine**, zero-bypass GitHub Pro Rulesets, and deterministic browser/typecheck gates.
+At **Hathcock Labs**, we treat AI-assisted software engineering as a **governed distributed systems discipline**, not conversational prompting. At the orchestration apex sits **`Halcyon` (Executive Officer / XO & Flight Director)**—never a yes-man, allergic to empty praise, and engineered to push back directly on flawed trade-offs—coordinating **16 narrow domain specialists** alongside independent external auditor **`Muse`**. Work executes across a **3-node heterogeneous compute topology** backed by a **5-tier sub-millisecond memory engine**, strict **`<= 2,000`-token** differential dispatches, a **4-Wave Hardware-Aware OOM-Safe Execution Doctrine**, zero-bypass GitHub Pro Rulesets, and deterministic browser/typecheck gates.
 
 ---
 
@@ -32,7 +32,7 @@ flowchart TB
     Memory["5-Tier Hybrid Memory Engine\n<1.5ms FTS5 BM25 + 768d Cosine RRF (k=60)"] --> Context["Differential Context Compiler\n<= 2,000 Tokens · <= 35L Symbol Slices · Pro Locks"]
     MC --> Context
 
-    Context --> Squad["18 Native Specialists (squadron.json -> agents/*.md)\nIsolated Scopes · 27-Model Neon/Hydrogen · Declarative Policies"]
+    Context --> Squad["16 Native Specialists (squadron.json -> agents/*.md)\nIsolated Scopes · 27-Model Neon/Hydrogen · Declarative Policies"]
     Squad <-->|"0-Token Vectors · squad-local (5 Models) · Verified DR"| Node2["Secondary Apple Silicon Node (M1 Max)\nLocal Inference · Containers · iOS Builds"]
     Squad <-->|"Sanitized Async Git Dropzone"| Auditor["External Adversarial Auditor (Muse)\nZero Shared Context · Primary-Source Audit"]
 
@@ -42,11 +42,11 @@ flowchart TB
 
 ---
 
-## Monolithic Chat vs. Governed 18-Specialist Stack
+## Monolithic Chat vs. Governed 16-Specialist Stack
 
 | Dimension | Naive Monolithic AI Coding | Hathcock Labs Governed Cognitive Stack |
 | :--- | :--- | :--- |
-| **Orchestration & Registry** | Unstructured single-chat prompt + duplicated ad-hoc agent definitions | **`Halcyon` (XO)** + single-source **`squadron.json`** (`fleet sync-roster` → `18` native `agents/*.md`, **`-82.6%` compact roster**, declarative `commandExecutionPolicy: off` & `skills: []`) |
+| **Orchestration & Registry** | Unstructured single-chat prompt + duplicated ad-hoc agent definitions | **`Halcyon` (XO)** + single-source **`squadron.json`** (`fleet sync-roster` → `16` native `agents/*.md`, **`-82.6%` compact roster**, declarative `commandExecutionPolicy: off` & `skills: []`) |
 | **Context Window & Prompt Tax** | Full raw files + bloated `>40 KB` global rules + always-mounted MCP schemas | Global rules cut **`21.0 KB` → `11.5 KB` (`-45.6%`)**, global MCP pruned **`4 → 1`**, progressive-disclosure skills, **`<= 3.5 KB` active blackboard**, `<100 ms` `<= 4 KB` symbol maps & `<= 2,000`-token dispatches |
 | **Institutional Memory** | Re-reads giant Markdown logs every session or forgets past bugs | Sub-`1.5 ms` SQLite **FTS5 BM25 + 14-day recency** fused via **RRF (`k = 60`)** with local `768d` vectors (`0` cloud tokens, pinned `nomic-embed-text`) |
 | **Safety-Critical Reasoning** | Same model/tier used for CSS tweaks and clinical/security checks | Runtime tier locks (`inherit` → **Gemini 4 Neon High**; `pro` → **Hydrogen `tiered-xhigh`**) enforced by `PreToolUse` `hooks.json` tier floors + `/swarm` pinning (`gemini-4-neon-xhigh` & Pool 2 gates) |
@@ -82,7 +82,7 @@ Every structural constraint in our AI stack exists because an earlier shortcut b
 
 ## Five Foundational Engineering Pillars
 
-1. **Explicit Role Boundaries & Inter-Agent Seams:** Specialists never blur conflicting responsibilities. On mobile PWAs, **`Prism`** owns visual palettes (`OKLCH`), typography, and layout hierarchy, while **`Forge`** owns `100dvh` viewport physics, iOS safe-area insets, PWA precaching, and Rollup `manualChunks` (`<500 KB`). Likewise, **`Echo`** holds read-only permissions strictly to verify clinical accuracy, while **`Aegis`** refactors application code.
+1. **Explicit Role Boundaries & Inter-Agent Seams:** Specialists never blur conflicting responsibilities. On mobile PWAs, **`Prism`** owns visual palettes (`OKLCH`), typography, and layout hierarchy, while **`Forge`** owns `100dvh` viewport physics, iOS safe-area insets, PWA precaching, Rollup `manualChunks` (`<500 KB`), and client hardware/RTC signals. Likewise, **`Scout`** holds read-only permissions strictly to verify clinical and statutory accuracy, while **`Aegis`** refactors application code.
 2. **Sub-Millisecond Local Memory Over Raw Stuffing:** Compact structural `REPO_MAP.md` files (`<1.5 KB`) pair with Optane-backed SQLite FTS5 + `768d` hybrid RRF search, delivering `<300` grounded tokens in `<1.5 ms` instead of dumping 50,000-token log archives.
 3. **Mechanical Guardrails Over Polite Prompt Reminders:** Token limits (`<=2,000`), raw code dump bans (`>80` lines), secret regex sweeps, `tsc --noEmit`, `vitest`, and Playwright DOM/WCAG verification execute deterministically in Python/Bash/Node outside the model's discretion.
 4. **Adversarial Verification & Fact-Locked Runtime AI:** Research claims cross an asynchronous Git dropzone to an external compute node (`Muse`) sharing zero prompt history; runtime AI inside regulated apps runs at `temperature: 0.0` with strict `responseSchema` validation and immutable raw human testimony (`rawOfficerTranscript`).
@@ -200,9 +200,9 @@ sequenceDiagram
     MC->>MC: Route domains & assign disjoint write globs
     MC->>MEM: Query "PA Act 235 custody rules" (<1.5ms)
     MEM-->>MC: Top-3 snippets (<280 tokens, recency boosted)
-    MC->>CTX: Build dispatches (--agent Vault/Apex/Beacon/Prism/Vanguard)
+    MC->>CTX: Build dispatches (--agent Vault/Apex/Forge/Prism/Vanguard)
     CTX->>CTX: Verify <= 2,000 tokens, <= 35L symbols, pro lock on Vault/Apex
-    CTX-->>SP: Launch Wave 1 (Vault schema/rules) -> Wave 2 (Apex, Beacon, Prism)
+    CTX-->>SP: Launch Wave 1 (Vault schema/rules) -> Wave 2 (Apex, Forge, Prism)
     SP->>SP: Edit scoped paths, run local vitest / tsc
     SP->>MEM: Atomic flock append (2-4L summary + spawn detached vector embed)
     SP->>G: Stage -> pre-commit (<50ms) -> pre-push -> Playwright visual gate
@@ -216,7 +216,7 @@ sequenceDiagram
 | **1. Orientation** | `<1.5 KB` `REPO_MAP.md` + `squad-memory query` | `~620` tokens | `< 4 ms` | `0` LLM tokens |
 | **2. Dispatch Compilation** | `squad-context build` across 5 specialists | `~1,480` avg tokens / agent | `~35 ms` | `0` LLM tokens |
 | **3. Wave 1 Schema & Rules** | `Vault` (`pro [MANDATORY]`) | `~1,850` input / `~640` output | `~18 s` | `1.0x` Frontier |
-| **4. Wave 2 Implementation** | `Apex` (`pro`), `Beacon` (`flash`), `Prism` (`flash`) parallel | `~4,600` total input | `~16 s` parallel | Mixed `1.0x` / `0.20x` |
+| **4. Wave 2 Implementation** | `Apex` (`pro`), `Forge` (`inherit`), `Prism` (`inherit`) parallel | `~4,600` total input | `~16 s` parallel | Mixed `1.0x` / `0.55x` |
 | **5. Verification Proof** | `Vanguard` (`flash`) unit + Playwright behavioral specs | `~1,720` input / `~890` output | `~22 s` | `0.20x` Fast |
 | **6. Pre-Commit & Handoff** | `oxlint` + secret regex + `REPO_MAP` refresh + `flock` append | `~180` tokens logged | `< 65 ms` | `0` LLM tokens |
 | **7. Background Vector Sync** | Apple Silicon `nomic-embed-text` (`768d`) async batch | `~4` changed sections | Non-blocking | `0` Cloud tokens |
@@ -240,7 +240,7 @@ Notice the allocation discipline: **frontier `1.0x` reasoning runs exclusively o
 ## End-to-End Mission Walkthrough & Failure Recovery
 
 ### Case Trace · Adding Pennsylvania Baton Compliance (`18 Pa. C.S. § 908`)
-1. **Intent Routing & Scope Partition:** The Mission Controller splits non-overlapping paths across `Vault` (domain types & Firestore rules), `Apex` (Cloud Function custody gate), `Beacon` (`<35ms` scanner wedge + Web Audio buzz), `Prism` (Daylight badge UI), and `Vanguard` (Vitest proofs).
+1. **Intent Routing & Scope Partition:** The Mission Controller splits non-overlapping paths across `Vault` (domain types & Firestore rules), `Apex` (Cloud Function custody gate), `Forge` (`<35ms` scanner wedge + Web Audio buzz), `Prism` (Daylight badge UI), and `Vanguard` (Vitest proofs).
 2. **Zero-Search Orientation:** Specialists inspect `<1.5 KB` `REPO_MAP.md` and run `squad-memory query "PA Act 235 baton"`, retrieving exact statutory context in `<1.5 ms`.
 3. **Differential Context Compilation:** `squad-context build` outputs `<= 2,000`-token dispatches with `<= 35`-line symbol slices, enforcing **`pro [MANDATORY]`** on `Vault` and `Apex` while routing mechanical edits via `flash` (`0.20x`).
 4. **Hard Gates:** `squad-pre-commit` validates zero secrets and zero `oxlint` warnings in `<50 ms` and refreshes `REPO_MAP.md`; `squad-pre-push` chains workspace `tsc` + `vitest`; `squad-visual-gate` confirms zero DOM/WCAG defects.
@@ -295,7 +295,7 @@ Rather than relying on vague guidelines, the entire stack enforces hard numerica
 | :--- | :--- | :--- | :--- |
 | **Global Rule Injection Budget** | **`11.5 KB`** (`-45.6%` from `21.0 KB`; `< 24 KB` cap) | Constitutional Rules + `SessionStart` / `squad-doctor` | Static prompt tax & silent boot truncation |
 | **Deterministic Lifecycle Hooks** | **`204` hook tests** · auto-clamp `>400→350L` · `--reporter=dot` | `hooks.json` (`SessionStart` / `PreToolUse` / `PostToolUse`) | Context blowouts, project bleed, OOM & Air-Gap leaks |
-| **Single-Source Agent Registry** | `squadron.json` → `18` native `agents/*.md` (`-82.6%` roster) | `fleet sync-roster` + `squad-doctor` (`30/30`) | 4-way config drift & stale model references |
+| **Single-Source Agent Registry** | `squadron.json` → `16` native `agents/*.md` (`-82.6%` roster) | `fleet sync-roster` + `squad-doctor` (`32/32`) | 4-way config drift & stale model references |
 | **Global MCP Footprint** | **`4 → 1` MCP prune** (browser MCP on-demand disabled plugin) | Runtime MCP Policy | Static schema bloat & `PreToolUse` tool-hook bypasses |
 | **Max Dispatch Payload** | `2,000` tokens (`~7,600` chars @ `3.8` c/t) | Context Compiler + `invoke_subagent` hook | Lost-in-the-middle prompt bloat |
 | **Workspace Symbol Maps** | **`< 100 ms` generation · `<= 4 KB` sharded maps** | `pre-commit` / `REPO_MAP` Generator | Blind directory scans & full-file reads |
@@ -312,7 +312,7 @@ Rather than relying on vague guidelines, the entire stack enforces hard numerica
 
 ## Chapter Map: Deep Technical Breakdown
 
-- **Chapter 1 — [The 18-Specialist Squadron](01-The-18-Specialist-Squadron.md):** Single-source `squadron.json` registry (`-82.6%` compact roster → `18` native `agents/*.md` specs with declarative `commandExecutionPolicy: off` & `skills: []`), inter-agent boundary seams, zero-mention routing, 4-wave sequencing with mandatory Wave 3 Adversarial Break-It Passes (`Sentinel` + `Aegis` → `0 CRIT/HIGH`), and risk-tiered audits.
+- **Chapter 1 — [The 16-Specialist Squadron](01-The-16-Specialist-Squadron.md):** Single-source `squadron.json` registry (`-82.6%` compact roster → `16` native `agents/*.md` specs with declarative `commandExecutionPolicy: off` & `skills: []`), inter-agent boundary seams, zero-mention routing, 4-wave sequencing with mandatory Wave 3 Adversarial Break-It Passes (`Sentinel` + `Aegis` → `0 CRIT/HIGH`), and risk-tiered audits.
 - **Chapter 2 — [Five-Tier Memory & Hybrid RRF Retrieval](02-Five-Tier-Memory-and-Hybrid-RRF.md):** `<100 ms` `<= 4 KB` sharded symbol maps, `<= 3.5 KB` `fcntl.flock` rolling blackboards, progressive-disclosure skills, SQLite WAL DDL, CTE BM25 + 14-day recency math, `768d` BLOB packing, and worked Reciprocal Rank Fusion (`k = 60`).
 - **Chapter 3 — [Differential Context & Quota Governance](03-Differential-Context-and-Quota-Governance.md):** The `<= 2,000`-token compiler, 18-upgrade static prompt tax cuts (`11.5 KB` rules, `4 → 1` MCP prune), `204` lifecycle hook tests (auto-clamping `>400→350L` reads, `--reporter=dot`), 27-model routing, calibrated `32.5M`/`325M` telemetry, and the **~20× production token benchmark** (`80.5m`, `~1.38M` est tokens, `0` quota walls).
 - **Chapter 4 — [Adversarial Verification & Fact-Locked AI](04-Adversarial-Verification-and-Fact-Locked-AI.md):** Breaking confirmation bias via the two-node `Scout` ↔ `Muse` Git dropzone and locking regulated runtime AI with `temperature: 0`, Zod `responseSchema` contracts, and immutable raw testimony.

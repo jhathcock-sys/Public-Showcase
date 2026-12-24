@@ -11,7 +11,7 @@ tags:
   - playwright
   - dag-swarm
   - cross-platform
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 # 05 · Autonomous DevOps & Zero-Trust Gates
@@ -39,7 +39,7 @@ flowchart LR
 3. **Two-Stage Deterministic-First `workflows/wave3-gate.py` & 12-Case Adversarial Eval Suite:** Rather than burning frontier tokens auditing broken syntax or failing unit tests, Wave 3 executes as a two-stage workflow:
    - **Stage 0 (`0` LLM Tokens):** Runs `py_compile` / top-level-`await` validation, workspace unit tests, linters (`oxlint`), the **62-rule zero-token `impeccable detect`** slop detector, and **`1` real unmocked smoke run**—failing fast at zero token cost on any deterministic defect.
    - **Stage 1 (Parallel Structured-JSON Audit):** Only after Stage 0 passes green does Stage 1 fan out **`Sentinel` + `Aegis`** concurrently into structured-JSON verdicts looping until **`0 CRITICAL / 0 HIGH`** findings clear, reinforced by a **12-case adversarial specialist eval suite**.
-4. **Atomic Local NVMe Mission State & Strict Tier Floors:** Every wave transition, node verdict, and retry watermark persists atomically (`tempfile + os.fsync() + os.replace()`) on local NVMe scratch—guaranteeing crash-resumable missions while blocking low-tier model downgrades on mandatory frontier domains (`Vault`, `Apex`, `Nexus`, `Sentinel`, `Echo`, `Scout`).
+4. **Atomic Local NVMe Mission State & Strict Tier Floors:** Every wave transition, node verdict, and retry watermark persists atomically (`tempfile + os.fsync() + os.replace()`) on local NVMe scratch—guaranteeing crash-resumable missions while blocking low-tier model downgrades on mandatory frontier domains (`Vault`, `Apex`, `Nexus`, `Sentinel`, `Scout`).
 5. **Zero-Bloat `modern-web-guidance` CLI Fleet Audit Integration:** Specialist web-platform skills run **`npx modern-web-guidance@latest search|retrieve|legacy-scan`** on demand rather than bloating static prompts, pairing raw scanner output with mandatory specialist Keep/Drop review (filtering out **`26/47` false positives** across our 10-app fleet, including iOS 15.0 deployment crash traps, `<35ms` HID barcode scanner regressions, and API-key password autofill hazards; see [04 · Adversarial Verification](04-Adversarial-Verification-and-Fact-Locked-AI.md)).
 
 ---

@@ -11,7 +11,7 @@ tags:
   - mobile-workflow
   - ollama
   - zero-token
-updated: 2026-11-30
+updated: 2026-12-24
 ---
 
 # 06 · Ambient Mobile Dispatch, HALCYON Flight Deck & Local Inference
@@ -116,13 +116,13 @@ When a phone captures a field bug and folder sync writes the new file to disk, t
 ### Engineering Guarantees of the One-Shot Dispatch Watcher
 1. **Zero Idle Resident Footprint (`0 MB`):** When the dispatch inbox is empty, no watcher daemon lives in RAM. The moment folder synchronization drops a markdown note or audio recording, the kernel fires `inotify` and invokes the one-shot processor in under **2 seconds**.
 2. **Broad Mobile Audio Codec Ingestion & Sync Settle Protection:** Supports `.m4a`, `.wav`, `.mp3`, `.ogg`, `.aac`, `.webm`, and `.flac` captures directly from phone voice recorders (`audio/mp4`, `audio/wav`, `audio/ogg`, `audio/aac`, `audio/webm`, `audio/flac`), ignoring transient `.tmp` or partial sync marker files cleanly until handles flush.
-3. **Automatic `qwen3:8b` JSON Triage & Audio Intent Extraction:** When an unstructured quick-capture note drops into `dispatch-inbox/` without explicit `agent:` YAML frontmatter (or marked `agent: auto`), the watcher calls `triage_markdown_local()` against the local Apple Silicon inference node (`qwen3:8b`, `temperature: 0`, `think: false`, `num_ctx: 4096`, strict `TRIAGE_SCHEMA` JSON mode) at **`0` cloud tokens**—classifying the note across all 18 specialists and target repositories while normalizing enums safely and falling back deterministically (`default triage queue`, `MEDIUM`) if off-network. Multimodal audio processing likewise parses spoken notes into clean structured JSON:
+3. **Automatic `qwen3:8b` JSON Triage & Audio Intent Extraction:** When an unstructured quick-capture note drops into `dispatch-inbox/` without explicit `agent:` YAML frontmatter (or marked `agent: auto`), the watcher calls `triage_markdown_local()` against the local Apple Silicon inference node (`qwen3:8b`, `temperature: 0`, `think: false`, `num_ctx: 4096`, strict `TRIAGE_SCHEMA` JSON mode) at **`0` cloud tokens**—classifying the note across all 16 specialists and target repositories while normalizing enums safely and falling back deterministically (`default triage queue`, `MEDIUM`) if off-network. Multimodal audio processing likewise parses spoken notes into clean structured JSON:
 
 ```json
 {
   "transcript": "Verbatim speech transcription of the field observation",
   "title": "3 to 6 word concise task title",
-  "agent": "Beacon",
+  "agent": "Forge",
   "priority": "HIGH",
   "project": "target-repository-name",
   "triage_engine": "apple-silicon/qwen3:8b (0 cloud tokens)",
@@ -255,7 +255,7 @@ Pushing subtle race conditions or security-rule edge cases onto local `8B`/`14B`
 
 | Workload Characteristic | Execution Tier | Verification & Safety Contract |
 | :--- | :--- | :--- |
-| Root-cause debugging, security/IAM review (`Sentinel`), clinical medicine (`Echo`), security rules (`Vault`), auth/HMAC (`Apex`), sync races (`Nexus`), production logic edits | **Cloud Frontier Tiers** (`pro` / `inherit`) | Guarded by mandatory frontier locks, Wave 3 Break-It Gates, `tsc`, `oxlint`, Vitest, Playwright DOM/WCAG gates, and `Muse`. |
+| Root-cause debugging, security/IAM review (`Sentinel`), clinical medicine & statutes (`Scout`), security rules (`Vault`), auth/HMAC (`Apex`), sync races (`Nexus`), production logic edits | **Cloud Frontier Tiers** (`pro` / `inherit`) | Guarded by mandatory frontier locks, Wave 3 Break-It Gates, `tsc`, `oxlint`, Vitest, Playwright DOM/WCAG gates, and `Muse`. |
 | `768d` embeddings (`nomic-embed-text`), `93–95%` log/diff compression (`squad-local summarize` @ `36.9 tok/s`), inbox JSON triage, Wave 0 Zod/Vitest scaffolding (`squad-local scaffold` @ `21.4 tok/s`) | **Local Apple Silicon Inference Node v1.2 (`15.13 GB` 3-Model Co-Residency)** | High-volume mechanical offload at **`0` cloud token burn** with deterministic FTS5 / enum fallbacks when off-network. |
 
 ### Disconnected Operation & Zero-Blocking Guarantees
@@ -290,9 +290,9 @@ AUDIO_MIME_MAP = {
 ### End-to-End Mobile Voice Capture Lifecycle
 1. **Phone Dictation (`08:14` on site):** Engineer records a `24-second` `.m4a` clip noting that tablet charger dock spacing binds slightly when a protective sleeve stays installed (`0.20mm` interference fit issue).
 2. **Sync & Kernel `inotify` Wake (`08:14:03`):** Folder synchronization writes the binary audio into `dispatch-inbox/`; Linux kernel triggers the `oneshot` unit instantly from `0 MB` idle state.
-3. **Multimodal Classification & Scoping (`08:14:08`):** Structured JSON routes strictly to **`Vulcan`** (`priority: HIGH`, `project: cad-fixtures`) with verbatim transcript preserved inside the generated Markdown card alongside a link to the archived original `.m4a`.
+3. **Multimodal Classification & Scoping (`08:14:08`):** Structured JSON routes strictly to **`Forge`** (`priority: HIGH`, `project: cad-fixtures`) with verbatim transcript preserved inside the generated Markdown card alongside a link to the archived original `.m4a`.
 4. **Crash-Safe Atomic Debrief & Notification (`08:14:09`):** `atomic_write()` persists the task card via `os.fsync() + os.replace()`, moves the audio file to the archive folder, refreshes `pending_radar.json`, and fires a desktop toast (`notify-send`).
-5. **HUD Telemetry Sync (`08:14:10`):** Within two seconds, the live terminal telemetry dashboard surfaces `[DISPATCH: 1 Active Note -> Vulcan]` cleanly without interrupting active compilation panes.
+5. **HUD Telemetry Sync (`08:14:10`):** Within two seconds, the live terminal telemetry dashboard surfaces `[DISPATCH: 1 Active Note -> Forge]` cleanly without interrupting active compilation panes.
 
 ### Local vs. Cloud Economics & Latency Benchmark
 

@@ -9,7 +9,7 @@ tags:
   - research
   - legal-safety
   - adversarial-evals
-updated: 2026-11-25
+updated: 2026-12-24
 ---
 
 # 04 · Adversarial Verification & Fact-Locked AI
@@ -18,7 +18,7 @@ Even the sharpest specialist operating inside a clean `<2,000`-token context win
 
 Separately, shipping free-form generative AI inside regulated applications creates immediate legal and clinical liability. An unconstrained LLM rewriting a security officer's rough shift notes into polished prose or improvising a medical rationale can impeach testimony in court or teach clinicians inaccurate diagnostic thresholds.
 
-Hathcock Labs defeats both failure modes through two complementary architectures: **Two-Node Adversarial Research (`Scout` ↔ `Muse`)** during technical discovery and **Fact-Locked Structured AI (`Synapse` & `Echo`)** inside runtime products.
+Hathcock Labs defeats both failure modes through two complementary architectures: **Two-Node Adversarial Research (`Scout` ↔ `Muse`)** during technical discovery and **Fact-Locked Structured AI (`Synapse` & `Scout`)** inside runtime products.
 
 ---
 
@@ -129,7 +129,7 @@ That single asynchronous handoff eliminated fragile modal state before a line of
 
 ---
 
-## 2. Fact-Locked Runtime AI (`Synapse` & `Echo` Standard)
+## 2. Fact-Locked Runtime AI (`Synapse` & `Scout` Standard)
 
 Allowing a production LLM to rewrite human field records freely creates active legal liability. Suppose an officer dictates a terse 02:30 AM patrol note: *"Saw white van speed out west gate."* An unconstrained LLM instructed *"make this sound professional"* frequently hallucinates: *"At approximately 02:30 hours, an unauthorized white cargo van exited the West Gate at high velocity following an apparent trespass attempt."*
 
@@ -212,12 +212,12 @@ export function assertVerbatimEntityGrounding(
 In medical board preparation ([SonoPrep Pro](../01_Products/SonoPrep-iOS.md)), runtime LLM hallucinations carry patient-safety consequences rather than courtroom risk. Teaching a candidate an inverted Doppler angle correction or misstated carotid velocity threshold translates into clinical error.
 
 SonoPrep eliminates runtime hallucination exposure structurally:
-- **100% Pre-Audited Clinical Bank:** Every one of the **`421` ARDMS RVT/SPI questions**, **`132` DICOM/spectral SVGs**, **`18` interactive hotspots**, **`85` SM-2 flashcards**, and **`8` velocity criteria cheat sheets** passes independent `Echo` (`pro [MANDATORY]` lock) auditing directly against **SRU Carotid Consensus**, **IAC Vascular Testing Standards**, **SVU Venous Guidelines**, and **Kremkau Physics** prior to release.
+- **100% Pre-Audited Clinical Bank:** Every one of the **`421` ARDMS RVT/SPI questions**, **`132` DICOM/spectral SVGs**, **`18` interactive hotspots**, **`85` SM-2 flashcards**, and **`8` velocity criteria cheat sheets** passes independent `Scout` (`inherit` Neon High / `pro [MANDATORY]` lock) auditing directly against **SRU Carotid Consensus**, **IAC Vascular Testing Standards**, **SVU Venous Guidelines**, and **Kremkau Physics** prior to release.
 - **Deterministic Offline Study Core:** The contextual clinical tutor matches questions against this pre-verified local index first—guaranteeing accurate, cited hemodynamic rationales offline in clinical spaces—while optional external query paths remain schema-constrained and isolated.
 
-### Four-Gate Clinical Item Audit Rubric (`Echo`, Read-Only)
+### Four-Gate Clinical Item Audit Rubric (`Scout`, Read-Only)
 
-Before any vascular sonography item merges into the production offline bank, `Echo` enforces four clinical invariants inside a strictly read-only audit pass:
+Before any vascular sonography item merges into the production offline bank, `Scout` enforces four clinical invariants inside a strictly read-only audit pass:
 
 | Verification Gate | Exact Hemodynamic / Clinical Check | Example Error Caught Before Release |
 | :--- | :--- | :--- |
@@ -226,7 +226,7 @@ Before any vascular sonography item merges into the production offline bank, `Ec
 | **3. Trap-Word & Negation Hygiene** | Flags vague qualifiers (*"always"*, *"never"*, double negatives) when subtle pathophysiologic exceptions exist | Rewriting *"normal portal flow never reverses"* when hepatofugal flow occurs in portal hypertension |
 | **4. Visual Coordinate & Waveform Parity** | Verifies interactive anatomy hotspot radii and SVG spectral traces (`parvus-tardus`, bidirectional triphasic) match question stems cleanly | Repairing mislabeled high-resistance external carotid vs. low-resistance internal carotid traces |
 
-Because `Echo` holds zero write permissions on question banks during auditing, corrections flow transparently through human-reviewed diffs and TypeScript schema checks before packaging.
+Because `Scout` holds zero write permissions on question banks during auditing (`commandExecutionPolicy: off`, `write=false`), corrections flow transparently through human-reviewed diffs and TypeScript schema checks before packaging.
 
 ---
 
@@ -262,7 +262,7 @@ Across a 10-application fleet audit (`47` raw findings flagged by `legacy-scan`)
 
 ## 6. Adversarial Specialist Evals & Standalone Wave 3 Break-It Gate (`squad-harness`)
 
-Prompt-level instructions cannot guarantee that 18 specialists consistently refuse cross-boundary writes, detect subtle auth regressions, or resist prompt-injection leaks across model upgrades. Inside **`squad-harness`** (our code-enforced 4-Wave Mission Runner documented in [05 · Autonomous DevOps & Zero-Trust Gates](05-Autonomous-DevOps-and-Zero-Trust-Gates.md)), verification is separated from authoring through two mechanical controls:
+Prompt-level instructions cannot guarantee that 16 specialists consistently refuse cross-boundary writes, detect subtle auth regressions, or resist prompt-injection leaks across model upgrades. Inside **`squad-harness`** (our code-enforced 4-Wave Mission Runner documented in [05 · Autonomous DevOps & Zero-Trust Gates](05-Autonomous-DevOps-and-Zero-Trust-Gates.md)), verification is separated from authoring through two mechanical controls:
 
 1. **12-Case Adversarial Specialist Eval Suite:** An executable benchmark testing specialist routing, read-only boundary refusals, air-gap leakage traps, unverified statutory claims, and regression detection before harness or prompt revisions promote.
 2. **Standalone Wave 3 Break-It Gate (`Sentinel` + `Aegis`):** Executed independently from Wave 2 implementation sessions with zero shared author-turn reasoning, looping strictly until **`0 CRITICAL / 0 HIGH`** findings remain across security rules, React/WebKit state races, and compiler/E2E gates.

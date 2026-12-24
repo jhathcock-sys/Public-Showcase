@@ -15,7 +15,7 @@ updated: 2026-11-17
 
 Physical operational software only works as smoothly as the physical hardware mounting and tagging around it. Ruggedized handheld barcode computers need quick-draw desk cradles and protective sleeves; lockup key rings need indestructible RFID/NFC fobs that never peel off like cheap vinyl stickers; and edge infrastructure appliances need vented mounting brackets with clean cable routing.
 
-Through **`Vulcan` (our Parametric CAD & Additive Fabrication specialist)**, Hathcock Labs treats physical fixtures as **version-controlled code** using **OpenSCAD Constructive Solid Geometry (CSG)**—bringing the same deterministic parameterization and tolerance discipline from TypeScript into fused deposition modeling (FDM) manufacturing.
+Through our **Parametric CAD & Additive Fabrication engineering discipline (`openscad-additive-cad`)**, Hathcock Labs treats physical fixtures as **version-controlled code** using **OpenSCAD Constructive Solid Geometry (CSG)**—bringing the same deterministic parameterization and tolerance discipline from TypeScript into fused deposition modeling (FDM) manufacturing.
 
 ---
 
